@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1117" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Речник" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <title>Речник — Сербский словарь и игры</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0f1117;
+      --bg-elevated: #171b26;
+      --card: #1d2230;
+      --card-2: #252b3d;
+      --text: #f3f5f9;
+      --muted: #98a2b3;
+      --border: rgba(255, 255, 255, 0.09);
+      --accent: #6c8cff;
+      --accent-soft: rgba(108, 140, 255, 0.16);
+      --accent-text: #ffffff;
+      --good: #22c55e;
+      --good-soft: rgba(34, 197, 94, 0.16);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.16);
+      --bad: #ef4444;
+      --bad-soft: rgba(239, 68, 68, 0.16);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --radius: 18px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f6fb;
+      --bg-elevated: #ffffff;
+      --card: #ffffff;
+      --card-2: #eef2f8;
+      --text: #111827;
+      --muted: #667085;
+      --border: rgba(17, 24, 39, 0.09);
+      --accent: #3b66f5;
+      --accent-soft: rgba(59, 102, 245, 0.12);
+      --accent-text: #ffffff;
+      --good: #16a34a;
+      --good-soft: rgba(22, 163, 74, 0.12);
+      --warn: #d97706;
+      --warn-soft: rgba(217, 119, 6, 0.14);
+      --bad: #dc2626;
+      --bad-soft: rgba(220, 38, 38, 0.12);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+    }
+
+    [data-theme="pink"] {
+      --bg: #fff2f7;
+      --bg-elevated: #ffffff;
+      --card: #ffffff;
+      --card-2: #ffe4ef;
+      --text: #3b1326;
+      --muted: #8c526c;
+      --border: rgba(219, 39, 119, 0.14);
+      --accent: #e11d74;
+      --accent-soft: rgba(225, 29, 116, 0.12);
+      --accent-text: #ffffff;
+      --good: #16a34a;
+      --good-soft: rgba(22, 163, 74, 0.12);
+      --warn: #d97706;
+      --warn-soft: rgba(217, 119, 6, 0.14);
+      --bad: #e11d48;
+      --bad-soft: rgba(225, 29, 72, 0.12);
+      --shadow: 0 10px 26px rgba(225, 29, 116, 0.11);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    input, textarea, select {
+      user-select: text;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      transition: background 0.22s ease, color 0.22s ease;
+    }
+
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding-top: calc(10px + var(--safe-top));
+      padding-bottom: calc(84px + var(--safe-bottom));
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 16px 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--accent-text);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .seg {
+      display: inline-flex;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+    }
+
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .seg button.active {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 12px;
+      height: 34px;
+      min-width: 34px;
+      padding: 0 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .icon-btn:active, .btn:active, .game-tile:active {
+      transform: scale(0.97);
+    }
+
+    /* Screens */
+    .screen {
+      display: none;
+      padding: 0 16px;
+      flex: 1;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Widgets */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    /* Mini Word of the Day Widget */
+    .wotd-widget {
+      background: linear-gradient(135deg, var(--accent-soft), var(--card));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 13px 15px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .wotd-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .wotd-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .wotd-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mini-pill {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 4px 9px;
+      cursor: pointer;
+    }
+
+    .wotd-body {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .wotd-word {
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .wotd-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .wotd-ru {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      text-align: right;
+    }
+
+    .wotd-tag {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--card-2);
+      color: var(--muted);
+    }
+
+    /* Stats strip */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 11px 10px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Primary Button */
+    .btn {
+      width: 100%;
+      border: 0;
+      border-radius: 15px;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      box-shadow: var(--shadow);
+    }
+
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-good {
+      background: var(--good);
+      color: #fff;
+    }
+
+    .btn-bad {
+      background: var(--bad);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 9px 12px;
+      font-size: 13px;
+      border-radius: 12px;
+      width: auto;
+    }
+
+    /* Game Grid */
+    .section-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin: 14px 2px 8px;
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .game-tile {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .game-ico {
+      font-size: 24px;
+    }
+
+    .game-name {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .game-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    /* Dictionary */
+    .input, .select {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 13px;
+      padding: 11px 13px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .input:focus, .select:focus {
+      border-color: var(--accent);
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 8px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .word-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .word-main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .word-sr {
+      font-size: 16px;
+      font-weight: 800;
+      word-break: break-word;
+    }
+
+    .word-ru {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .word-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+      align-items: center;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--card-2);
+      color: var(--muted);
+    }
+
+    .badge.lvl-good {
+      background: var(--good-soft);
+      color: var(--good);
+    }
+
+    .word-btns {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    /* Training / Game Play */
+    .play-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .progress-wrap {
+      flex: 1;
+      height: 8px;
+      background: var(--card-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .prompt-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px 16px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+      position: relative;
+      touch-action: pan-y;
+      transition: transform 0.18s ease;
+    }
+
+    .mode-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .prompt-word {
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1.2;
+      margin: 6px 0;
+      word-break: break-word;
+    }
+
+    .prompt-sub {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .options-list {
+      display: grid;
+      gap: 9px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 14px 15px;
+      border-radius: 15px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .opt-btn.correct {
+      background: var(--good-soft);
+      border-color: var(--good);
+      color: var(--good);
+    }
+
+    .opt-btn.wrong {
+      background: var(--bad-soft);
+      border-color: var(--bad);
+      color: var(--bad);
+    }
+
+    /* Scramble tiles */
+    .slots-box {
+      min-height: 50px;
+      background: var(--card-2);
+      border: 1.5px dashed var(--border);
+      border-radius: 15px;
+      padding: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .letters-pool {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .tile {
+      min-width: 38px;
+      height: 42px;
+      padding: 0 11px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .tile.used {
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
+    /* Dictation / Spelling Trainer */
+    .sr-keyboard {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin: 10px 0;
+    }
+
+    .key-btn {
+      min-width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .diff-box {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 13px;
+      background: var(--card-2);
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      word-break: break-all;
+    }
+
+    .ch-ok { color: var(--good); }
+    .ch-bad { color: var(--bad); text-decoration: underline; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 8px calc(6px + var(--safe-bottom));
+      z-index: 30;
+    }
+
+    .nav-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 2px;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+    }
+
+    .nav-ico {
+      font-size: 19px;
+      line-height: 1;
+    }
+
+    /* Theme selector cards */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .theme-card {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .theme-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      margin: 0 auto 6px;
+      border: 2px solid rgba(128,128,128,0.3);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: calc(14px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      z-index: 100;
+      transition: transform 0.22s ease;
+      pointer-events: none;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Modal / Sheet for Widget Embed / Pin Preview */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 60;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Pure Mini-Widget Mode (?widget=1) */
+    body.widget-only .app {
+      padding: 10px;
+      min-height: auto;
+    }
+    body.widget-only .topbar,
+    body.widget-only .bottom-nav,
+    body.widget-only #homeMainContent {
+      display: none !important;
+    }
+    body.widget-only .wotd-widget {
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="toast" id="toast"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">Р</div>
+        <span>Речник</span>
+      </div>
+      <div class="top-controls">
+        <div class="seg" id="scriptSwitch" title="Алфавит">
+          <button data-script="lat" class="active">Lat</button>
+          <button data-script="cyr">Ћир</button>
+          <button data-script="mix">Микс</button>
+        </div>
+        <button class="icon-btn" id="quickThemeBtn" title="Сменить тему">🎨</button>
+      </div>
+    </header>
+
+    <!-- HOME SCREEN -->
+    <main class="screen active" id="screen-home">
+      <!-- Mini Word of the Day Widget -->
+      <section class="wotd-widget" id="wotdWidget">
+        <div class="wotd-top">
+          <div class="wotd-label">✨ Слово дня</div>
+          <div class="wotd-actions">
+            <button class="mini-pill" id="wotdSpeakBtn" title="Озвучить">🔊</button>
+            <button class="mini-pill" id="wotdNextBtn" title="Другое слово">↻</button>
+            <button class="mini-pill" id="wotdPinBtn" title="Вынести мини-виджет">📌 Виджет</button>
+          </div>
+        </div>
+        <div class="wotd-body">
+          <div>
+            <div class="wotd-word" id="wotdSr">—</div>
+            <div class="wotd-sub" id="wotdAlt">—</div>
+          </div>
+          <div>
+            <div class="wotd-ru" id="wotdRu">—</div>
+            <div style="text-align:right"><span class="wotd-tag" id="wotdTag">словарь</span></div>
+          </div>
+        </div>
+      </section>
+
+      <div id="homeMainContent">
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-val" id="statDue">0</div>
+            <div class="stat-lbl">На сегодня</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statStreak">0🔥</div>
+            <div class="stat-lbl">Серия дней</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statMastered">0</div>
+            <div class="stat-lbl">Выучено</div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="startRaidBtn">
+          ⚡ Ежедневный рейд (<span id="raidCountLbl">0</span>)
+        </button>
+
+        <div class="section-title">Тренажёры</div>
+        <div class="game-grid">
+          <button class="game-tile" data-mode="flash">
+            <span class="game-ico">⚡</span>
+            <span class="game-name">Молния</span>
+            <span class="game-desc">Выбор перевода из 4 вариантов</span>
+          </button>
+          <button class="game-tile" data-mode="dictation">
+            <span class="game-ico">✍️</span>
+            <span class="game-name">Письмо</span>
+            <span class="game-desc">Правописание и диктант слов</span>
+          </button>
+          <button class="game-tile" data-mode="scramble">
+            <span class="game-ico">🧩</span>
+            <span class="game-name">Сборка</span>
+            <span class="game-desc">Собери слово из букв</span>
+          </button>
+          <button class="game-tile" data-mode="swipe">
+            <span class="game-ico">🃏</span>
+            <span class="game-name">Блиц-карточки</span>
+            <span class="game-desc">Свайпай: знаю или повторить</span>
+          </button>
+        </div>
+
+        <div class="card" style="margin-top:12px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <div>
+            <div style="font-weight:800; font-size:14px;">📲 Офлайн-приложение</div>
+            <div style="font-size:12px; color:var(--muted);" id="offlineStatusText">Работает без интернета • Словарь в памяти телефона</div>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="installAppBtn" style="display:none;">Установить</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- PLAY SCREEN -->
+    <main class="screen" id="screen-play">
+      <div class="play-head">
+        <button class="icon-btn" id="exitPlayBtn">✕</button>
+        <div class="progress-wrap"><div class="progress-bar" id="playProgress"></div></div>
+        <div class="badge" id="playCounter">1/10</div>
+      </div>
+      <div id="playContainer"></div>
+    </main>
+
+    <!-- DICTIONARY SCREEN -->
+    <main class="screen" id="screen-dict">
+      <div class="card">
+        <div style="font-weight:800; font-size:15px; margin-bottom:9px;">➕ Добавить слово в свой словарь</div>
+        <div class="form-grid">
+          <input class="input" id="addSrInput" placeholder="Сербское слово (латиница или ћирилица)" autocomplete="off" />
+          <input class="input" id="addRuInput" placeholder="Перевод на русский" autocomplete="off" />
+          <div class="row-2">
+            <input class="input" id="addTagInput" placeholder="Тег (напр. Еда, Глаголы)" autocomplete="off" />
+            <button class="btn btn-primary" id="addWordBtn">Сохранить</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row-2" style="margin-bottom:10px;">
+        <input class="input" id="searchInput" placeholder="🔍 Поиск слова..." />
+        <select class="select" id="filterSelect">
+          <option value="all">Все слова</option>
+          <option value="due">На повторение</option>
+          <option value="hard">Сложные 🔥</option>
+          <option value="mastered">Выученные</option>
+        </select>
+      </div>
+
+      <div id="dictList"></div>
+    </main>
+
+    <!-- SETTINGS & WIDGET SCREEN -->
+    <main class="screen" id="screen-settings">
+      <div class="card">
+        <div style="font-weight:800; font-size:15px;">🎨 Тема оформления</div>
+        <div class="theme-grid" id="themeGrid">
+          <button class="theme-card" data-theme="dark">
+            <div class="swatch" style="background:#0f1117;"></div>
+            Тёмная
+          </button>
+          <button class="theme-card" data-theme="light">
+            <div class="swatch" style="background:#f4f6fb;"></div>
+            Светлая
+          </button>
+          <button class="theme-card" data-theme="pink">
+            <div class="swatch" style="background:#ff9ec7;"></div>
+            Розовая
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:800; font-size:15px; margin-bottom:6px;">📌 Маленький виджет «Слово дня»</div>
+        <div style="font-size:13px; color:var(--muted); line-height:1.45; margin-bottom:10px;">
+          Ты можешь вынести компактный виджет слова дня прямо на экран телефона:
+          <br>1. Нажми кнопку ниже, чтобы открыть <b>мини-режим виджета</b>.
+          <br>2. В меню браузера выбери <b>«Добавить на главный экран»</b> (или на iOS/Android через <i>Widgy / Hermit / Web Widget</i> вставь ссылку с <code>?widget=1</code>).
+        </div>
+        <div class="row-2">
+          <button class="btn btn-primary btn-sm" id="openMiniWidgetBtn" style="width:100%;">Открыть мини-виджет</button>
+          <button class="btn btn-secondary btn-sm" id="copyWidgetUrlBtn" style="width:100%;">Копировать URL</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:800; font-size:15px; margin-bottom:6px;">💾 Резервная копия словаря</div>
+        <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">
+          Все слова хранятся локально офлайн. Можно выгрузить JSON-файл или загрузить его обратно.
+        </div>
+        <div class="row-2">
+          <button class="btn btn-secondary btn-sm" id="exportBtn" style="width:100%;">⬇ Экспорт JSON</button>
+          <label class="btn btn-secondary btn-sm" style="width:100%; cursor:pointer;">
+            ⬆ Импорт JSON
+            <input type="file" id="importInput" accept=".json" style="display:none;" />
+          </label>
+        </div>
+      </div>
+    </main>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="home">
+        <span class="nav-ico">🏠</span>
+        <span>Главная</span>
+      </button>
+      <button class="nav-btn" data-tab="dict">
+        <span class="nav-ico">📖</span>
+        <span>Словарь</span>
+      </button>
+      <button class="nav-btn" data-tab="raid">
+        <span class="nav-ico">🎯</span>
+        <span>Тренировка</span>
+      </button>
+      <button class="nav-btn" data-tab="settings">
+        <span class="nav-ico">⚙️</span>
+        <span>Настройки</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Widget Help Modal -->
+  <div class="modal-backdrop" id="widgetModal">
+    <div class="modal-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <div style="font-weight:800; font-size:16px;">📌 Мини-виджет «Слово дня»</div>
+        <button class="icon-btn" id="closeModalBtn">✕</button>
+      </div>
+      <p style="font-size:13px; color:var(--muted); line-height:1.45; margin:0 0 12px;">
+        Специальный компактный экран показывает только карточку со словом дня, озвучку и кнопку смены слова — идеально для закрепления на рабочем столе телефона.
+      </p>
+      <div class="row-2">
+        <button class="btn btn-primary" id="modalLaunchWidget">Открыть виджет</button>
+        <button class="btn btn-secondary" id="modalCopyLink">Скопировать ссылку</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- OFFLINE SERVICE WORKER REGISTRATION ----------
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const btn = document.getElementById('installAppBtn');
+      if (btn) btn.style.display = 'inline-flex';
+    });
+
+    document.getElementById('installAppBtn').addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById('installAppBtn').style.display = 'none';
+    });
+
+    // ---------- TRANSLITERATION (SERBIAN LAT <-> CYR) ----------
+    const DIGRAPHS_L2C = [
+      ['DŽ', 'Џ'], ['Dž', 'Џ'], ['dž', 'џ'],
+      ['LJ', 'Љ'], ['Lj', 'Љ'], ['lj', 'љ'],
+      ['NJ', 'Њ'], ['Nj', 'Њ'], ['nj', 'њ']
+    ];
+    const MAP_L2C = {
+      'A':'А','B':'Б','V':'В','G':'Г','D':'Д','Đ':'Ђ','E':'Е','Ž':'Ж','Z':'З','I':'И',
+      'J':'Ј','K':'К','L':'Л','M':'М','N':'Н','O':'О','P':'П','R':'Р','S':'С','T':'Т',
+      'Ć':'Ћ','U':'У','F':'Ф','H':'Х','C':'Ц','Č':'Ч','Š':'Ш',
+      'a':'а','b':'б','v':'в','g':'г','d':'д','đ':'ђ','e':'е','ž':'ж','z':'з','i':'и',
+      'j':'ј','k':'к','l':'л','m':'м','n':'н','o':'о','p':'п','r':'р','s':'с','t':'т',
+      'ć':'ћ','u':'у','f':'ф','h':'х','c':'ц','č':'ч','š':'ш'
+    };
+    const MAP_C2L = {
+      'А':'A','Б':'B','В':'V','Г':'G','Д':'D','Ђ':'Đ','Е':'E','Ж':'Ž','З':'Z','И':'I',
+      'Ј':'J','К':'K','Л':'L','Љ':'Lj','М':'M','Н':'N','Њ':'Nj','О':'O','П':'P','Р':'R',
+      'С':'S','Т':'T','Ћ':'Ć','У':'U','Ф':'F','Х':'H','Ц':'C','Ч':'Č','Џ':'Dž','Ш':'Š',
+      'а':'a','б':'b','в':'v','г':'g','д':'d','ђ':'đ','е':'e','ж':'ž','з':'z','и':'i',
+      'ј':'j','к':'k','л':'l','љ':'lj','м':'m','н':'n','њ':'nj','о':'o','п':'p','р':'r',
+      'с':'s','т':'t','ћ':'ć','у':'u','ф':'f','х':'h','ц':'c','ч':'č','џ':'dž','ш':'š'
+    };
+
+    function isCyrillic(str) {
+      return /[А-Яа-яЂђЈјЉљЊњЋћЏџ]/.test(str);
+    }
+
+    function toCyrillic(str) {
+      let res = str;
+      for (const [l, c] of DIGRAPHS_L2C) {
+        res = res.split(l).join(c);
+      }
+      return res.split('').map(ch => MAP_L2C[ch] || ch).join('');
+    }
+
+    function toLatin(str) {
+      return str.split('').map(ch => MAP_C2L[ch] || ch).join('');
+    }
+
+    function normalizePair(rawSr) {
+      const clean = rawSr.trim();
+      if (isCyrillic(clean)) {
+        return { cyr: clean, lat: toLatin(clean) };
+      }
+      return { lat: clean, cyr: toCyrillic(clean) };
+    }
+
+    // ---------- DEFAULT STARTER DICTIONARY ----------
+    const STARTER_WORDS = [
+      { id: 'w1', lat: 'hvala', cyr: 'хвала', ru: 'спасибо', tag: 'База', lvl: 1, nextDue: 0, hard: false },
+      { id: 'w2', lat: 'molim', cyr: 'молим', ru: 'пожалуйста / прошу', tag: 'База', lvl: 1, nextDue: 0, hard: false },
+      { id: 'w3', lat: 'izvini', cyr: 'извини', ru: 'извини', tag: 'База', lvl: 0, nextDue: 0, hard: false },
+      { id: 'w4', lat: 'dobro jutro', cyr: 'добро јутро', ru: 'доброе утро', tag: 'Приветствия', lvl: 2, nextDue: 0, hard: false },
+      { id: 'w5', lat: 'prijatno', cyr: 'пријатно', ru: 'приятного аппетита', tag: 'Еда', lvl: 0, nextDue: 0, hard: false },
+      { id: 'w6', lat: 'račun', cyr: 'рачун', ru: 'счёт (в кафе)', tag: 'Еда', lvl: 0, nextDue: 0, hard: true },
+      { id: 'w7', lat: 'kafa', cyr: 'кафа', ru: 'кофе', tag: 'Еда', lvl: 3, nextDue: 0, hard: false },
+      { id: 'w8', lat: 'voda', cyr: 'вода', ru: 'вода', tag: 'Еда', lvl: 3, nextDue: 0, hard: false },
+      { id: 'w9', lat: 'razumem', cyr: 'разумем', ru: 'понимаю', tag: 'Глаголы', lvl: 1, nextDue: 0, hard: false },
+      { id: 'w10', lat: 'sutra', cyr: 'сутра', ru: 'завтра', tag: 'Время', lvl: 0, nextDue: 0, hard: false },
+      { id: 'w11', lat: 'juče', cyr: 'јуче', ru: 'вчера', tag: 'Время', lvl: 0, nextDue: 0, hard: true },
+      { id: 'w12', lat: 'kuća', cyr: 'кућа', ru: 'дом', tag: 'Город', lvl: 1, nextDue: 0, hard: false }
+    ];
+
+    const SRS_INTERVALS_DAYS = [0, 1, 3, 7, 14, 30];
+
+    // ---------- STATE ----------
+    const STORAGE_KEY = 'recnik_pwa_v2';
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            words: Array.isArray(parsed.words) && parsed.words.length ? parsed.words : STARTER_WORDS,
+            script: parsed.script || 'lat',
+            theme: parsed.theme || 'dark',
+            streak: parsed.streak || 0,
+            lastRaidDate: parsed.lastRaidDate || '',
+            wotdOffset: parsed.wotdOffset || 0
+          };
+        }
+      } catch (e) {}
+      return {
+        words: STARTER_WORDS,
+        script: 'lat',
+        theme: 'dark',
+        streak: 0,
+        lastRaidDate: '',
+        wotdOffset: 0
+      };
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2100);
+    }
+
+    // ---------- THEME MANAGEMENT ----------
+    const THEME_META_COLORS = {
+      dark: '#0f1117',
+      light: '#f4f6fb',
+      pink: '#fff2f7'
+    };
+
+    function applyTheme(theme) {
+      if (!THEME_META_COLORS[theme]) theme = 'dark';
+      state.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      const meta = document.getElementById('metaThemeColor');
+      if (meta) meta.setAttribute('content', THEME_META_COLORS[theme]);
+      document.querySelectorAll('.theme-card').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.theme === theme);
+      });
+      saveState();
+    }
+
+    document.getElementById('quickThemeBtn').addEventListener('click', () => {
+      const order = ['dark', 'light', 'pink'];
+      const next = order[(order.indexOf(state.theme) + 1) % order.length];
+      applyTheme(next);
+      const names = { dark: 'Тёмная тема', light: 'Светлая тема', pink: 'Розовая тема' };
+      showToast(names[next]);
+    });
+
+    document.getElementById('themeGrid').addEventListener('click', (e) => {
+      const card = e.target.closest('.theme-card');
+      if (!card) return;
+      applyTheme(card.dataset.theme);
+    });
+
+    // ---------- SCRIPT DISPLAY HELPERS ----------
+    function formatSr(word, forceScript) {
+      const mode = forceScript || state.script;
+      if (mode === 'cyr') return word.cyr;
+      if (mode === 'mix') return `${word.lat} / ${word.cyr}`;
+      return word.lat;
+    }
+
+    function activeTargetScript(word) {
+      if (state.script === 'cyr') return 'cyr';
+      if (state.script === 'lat') return 'lat';
+      return (word.id.charCodeAt(word.id.length - 1) % 2 === 0) ? 'lat' : 'cyr';
+    }
+
+    document.getElementById('scriptSwitch').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-script]');
+      if (!btn) return;
+      state.script = btn.dataset.script;
+      saveState();
+      updateScriptUI();
+      renderAll();
+    });
+
+    function updateScriptUI() {
+      document.querySelectorAll('#scriptSwitch button').forEach(b => {
+        b.classList.toggle('active', b.dataset.script === state.script);
+      });
+    }
+
+    // ---------- SPEECH (OFFLINE TTS IF AVAILABLE) ----------
+    function speakSr(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Озвучка не поддерживается браузером');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const voices = window.speechSynthesis.getVoices();
+      const srVoice = voices.find(v => /sr|hr|bs/i.test(v.lang));
+      if (srVoice) u.voice = srVoice;
+      u.lang = srVoice ? srVoice.lang : 'sr-RS';
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    }
+
+    // ---------- WORD OF THE DAY WIDGET ----------
+    function getWordOfTheDay() {
+      if (!state.words.length) return null;
+      const daySeed = Math.floor(Date.now() / 86400000);
+      const idx = Math.abs(daySeed + (state.wotdOffset || 0)) % state.words.length;
+      return state.words[idx];
+    }
+
+    function renderWotd() {
+      const w = getWordOfTheDay();
+      if (!w) return;
+      document.getElementById('wotdSr').textContent = state.script === 'cyr' ? w.cyr : w.lat;
+      document.getElementById('wotdAlt').textContent = state.script === 'cyr' ? w.lat : w.cyr;
+      document.getElementById('wotdRu').textContent = w.ru;
+      document.getElementById('wotdTag').textContent = w.tag || 'словарь';
+    }
+
+    document.getElementById('wotdSpeakBtn').addEventListener('click', () => {
+      const w = getWordOfTheDay();
+      if (w) speakSr(w.lat);
+    });
+
+    document.getElementById('wotdNextBtn').addEventListener('click', () => {
+      state.wotdOffset = (state.wotdOffset || 0) + 1;
+      saveState();
+      renderWotd();
+    });
+
+    document.getElementById('wotdPinBtn').addEventListener('click', () => {
+      document.getElementById('widgetModal').classList.add('open');
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      document.getElementById('widgetModal').classList.remove('open');
+    });
+
+    function getWidgetUrl() {
+      const url = new URL(window.location.href);
+      url.searchParams.set('widget', '1');
+      return url.toString();
+    }
+
+    document.getElementById('modalLaunchWidget').addEventListener('click', () => {
+      window.location.href = getWidgetUrl();
+    });
+    document.getElementById('openMiniWidgetBtn').addEventListener('click', () => {
+      window.location.href = getWidgetUrl();
+    });
+
+    function copyWidgetLink() {
+      const link = getWidgetUrl();
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(link).then(() => showToast('Ссылка виджета скопирована!'));
+      } else {
+        showToast(link);
+      }
+    }
+    document.getElementById('modalCopyLink').addEventListener('click', copyWidgetLink);
+    document.getElementById('copyWidgetUrlBtn').addEventListener('click', copyWidgetLink);
+
+    // Check if opened in ?widget=1 mode
+    if (new URLSearchParams(window.location.search).get('widget') === '1') {
+      document.body.classList.add('widget-only');
+      const pinBtn = document.getElementById('wotdPinBtn');
+      pinBtn.textContent = '↗ В игру';
+      pinBtn.onclick = () => {
+        const u = new URL(window.location.href);
+        u.searchParams.delete('widget');
+        window.location.href = u.toString();
+      };
+    }
+
+    // ---------- NAVIGATION ----------
+    function switchTab(tab) {
+      if (tab === 'raid') {
+        startSession('mixed');
+        return;
+      }
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-' + tab).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      });
+      renderAll();
+    }
+
+    document.querySelector('.bottom-nav').addEventListener('click', (e) => {
+      const btn = e.target.closest('.nav-btn');
+      if (btn) switchTab(btn.dataset.tab);
+    });
+
+    // ---------- HOME & STATS ----------
+    function getDueWords() {
+      const now = Date.now();
+      const due = state.words.filter(w => !w.nextDue || w.nextDue <= now);
+      due.sort((a, b) => (b.hard ? 1 : 0) - (a.hard ? 1 : 0) || (a.lvl - b.lvl));
+      return due;
+    }
+
+    function renderHome() {
+      renderWotd();
+      const due = getDueWords();
+      const mastered = state.words.filter(w => w.lvl >= 3).length;
+      document.getElementById('statDue').textContent = due.length;
+      document.getElementById('statStreak').textContent = state.streak + '🔥';
+      document.getElementById('statMastered').textContent = mastered;
+      const count = Math.min(10, due.length || state.words.length);
+      document.getElementById('raidCountLbl').textContent = count + ' слов';
+    }
+
+    // ---------- DICTIONARY CRUD ----------
+    document.getElementById('addWordBtn').addEventListener('click', () => {
+      const srRaw = document.getElementById('addSrInput').value.trim();
+      const ruRaw = document.getElementById('addRuInput').value.trim();
+      const tagRaw = document.getElementById('addTagInput').value.trim() || 'Мой словарь';
+      if (!srRaw || !ruRaw) {
+        showToast('Введи слово и перевод');
+        return;
+      }
+      const pair = normalizePair(srRaw);
+      state.words.unshift({
+        id: 'w_' + Date.now(),
+        lat: pair.lat,
+        cyr: pair.cyr,
+        ru: ruRaw,
+        tag: tagRaw,
+        lvl: 0,
+        nextDue: 0,
+        hard: false
+      });
+      saveState();
+      document.getElementById('addSrInput').value = '';
+      document.getElementById('addRuInput').value = '';
+      showToast('Слово добавлено!');
+      renderAll();
+    });
+
+    function renderDict() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filter = document.getElementById('filterSelect').value;
+      const now = Date.now();
+
+      const list = state.words.filter(w => {
+        if (filter === 'due' && w.nextDue && w.nextDue > now) return false;
+        if (filter === 'hard' && !w.hard) return false;
+        if (filter === 'mastered' && w.lvl < 3) return false;
+        if (!q) return true;
+        return w.lat.toLowerCase().includes(q) || w.cyr.toLowerCase().includes(q) || w.ru.toLowerCase().includes(q) || (w.tag || '').toLowerCase().includes(q);
+      });
+
+      const container = document.getElementById('dictList');
+      if (!list.length) {
+        container.innerHTML = '<div class="card" style="text-align:center; color:var(--muted);">Ничего не найдено</div>';
+        return;
+      }
+
+      container.innerHTML = list.map(w => `
+        <div class="word-item" data-id="${w.id}">
+          <div class="word-main">
+            <div class="word-sr">${escapeHtml(formatSr(w))}</div>
+            <div class="word-ru">${escapeHtml(w.ru)}</div>
+            <div class="word-meta">
+              <span class="badge">${escapeHtml(w.tag || 'Словарь')}</span>
+              <span class="badge ${w.lvl >= 3 ? 'lvl-good' : ''}">Ур. ${w.lvl}/5</span>
+              ${w.hard ? '<span class="badge">🔥 Сложное</span>' : ''}
+            </div>
+          </div>
+          <div class="word-btns">
+            <button class="icon-btn" data-act="speak" title="Озвучить">🔊</button>
+            <button class="icon-btn" data-act="hard" title="Сложное">${w.hard ? '🔥' : '☆'}</button>
+            <button class="icon-btn" data-act="del" title="Удалить">🗑</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderDict);
+    document.getElementById('filterSelect').addEventListener('change', renderDict);
+
+    document.getElementById('dictList').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-act]');
+      if (!btn) return;
+      const item = btn.closest('.word-item');
+      const w = state.words.find(x => x.id === item.dataset.id);
+      if (!w) return;
+      const act = btn.dataset.act;
+      if (act === 'speak') speakSr(w.lat);
+      if (act === 'hard') {
+        w.hard = !w.hard;
+        saveState();
+        renderDict();
+      }
+      if (act === 'del') {
+        if (state.words.length <= 1) {
+          showToast('В словаре должно остаться хотя бы 1 слово');
+          return;
+        }
+        state.words = state.words.filter(x => x.id !== w.id);
+        saveState();
+        renderAll();
+      }
+    });
+
+    // ---------- EXPORT / IMPORT ----------
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state.words, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'recnik-slovar.json';
+      a.click();
+    });
+
+    document.getElementById('importInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const arr = JSON.parse(reader.result);
+          if (!Array.isArray(arr) || !arr.length) throw new Error();
+          state.words = arr.map((w, i) => {
+            const p = normalizePair(w.lat || w.cyr || '');
+            return {
+              id: w.id || ('imp_' + i + '_' + Date.now()),
+              lat: p.lat,
+              cyr: p.cyr,
+              ru: w.ru || '',
+              tag: w.tag || 'Импорт',
+              lvl: Number(w.lvl) || 0,
+              nextDue: Number(w.nextDue) || 0,
+              hard: Boolean(w.hard)
+            };
+          }).filter(w => w.lat && w.ru);
+          saveState();
+          renderAll();
+          showToast(`Загружено слов: ${state.words.length}`);
+        } catch {
+          showToast('Ошибка чтения JSON-файла');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // ---------- GAME ENGINE ----------
+    let session = null;
+
+    document.getElementById('startRaidBtn').addEventListener('click', () => startSession('mixed'));
+    document.querySelector('.game-grid').addEventListener('click', (e) => {
+      const tile = e.target.closest('.game-tile');
+      if (tile) startSession(tile.dataset.mode);
+    });
+
+    document.getElementById('exitPlayBtn').addEventListener('click', () => {
+      session = null;
+      switchTab('home');
+    });
+
+    function startSession(mode) {
+      const due = getDueWords();
+      let pool = due.length >= 4 ? due : [...state.words];
+      pool = shuffle(pool).slice(0, 10);
+
+      const modes = ['flash', 'dictation', 'scramble', 'swipe'];
+      const queue = pool.map((word, idx) => ({
+        word,
+        mode: mode === 'mixed' ? modes[idx % modes.length] : mode
+      }));
+
+      session = {
+        queue,
+        index: 0,
+        correct: 0,
+        mode
+      };
+
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-play').classList.add('active');
+      renderStep();
+    }
+
+    function recordAnswer(word, isCorrect) {
+      if (isCorrect) {
+        session.correct++;
+        word.lvl = Math.min(5, (word.lvl || 0) + 1);
+        const days = SRS_INTERVALS_DAYS[word.lvl] || 1;
+        word.nextDue = Date.now() + days * 86400000;
+      } else {
+        word.lvl = Math.max(0, (word.lvl || 0) - 1);
+        word.nextDue = Date.now();
+      }
+      saveState();
+    }
+
+    function nextStep() {
+      session.index++;
+      if (session.index >= session.queue.length) {
+        finishSession();
+      } else {
+        renderStep();
+      }
+    }
+
+    function finishSession() {
+      const today = new Date().toISOString().slice(0, 10);
+      if (state.lastRaidDate !== today) {
+        const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+        state.streak = (state.lastRaidDate === yesterday) ? state.streak + 1 : 1;
+        state.lastRaidDate = today;
+        saveState();
+      }
+
+      document.getElementById('playProgress').style.width = '100%';
+      document.getElementById('playCounter').textContent = 'Готово';
+      document.getElementById('playContainer').innerHTML = `
+        <div class="prompt-card">
+          <div class="mode-pill">Рейд завершён</div>
+          <div class="prompt-word">${session.correct} из ${session.queue.length}</div>
+          <div class="prompt-sub" style="margin-bottom:16px;">Серия дней: ${state.streak} 🔥</div>
+          <button class="btn btn-primary" id="doneRaidBtn">На главную</button>
+        </div>
+      `;
+      document.getElementById('doneRaidBtn').addEventListener('click', () => switchTab('home'));
+    }
+
+    function renderStep() {
+      const item = session.queue[session.index];
+      const total = session.queue.length;
+      document.getElementById('playProgress').style.width = `${(session.index / total) * 100}%`;
+      document.getElementById('playCounter').textContent = `${session.index + 1}/${total}`;
+
+      if (item.mode === 'flash') renderFlash(item.word);
+      else if (item.mode === 'dictation') renderDictation(item.word);
+      else if (item.mode === 'scramble') renderScramble(item.word);
+      else renderSwipe(item.word);
+    }
+
+    // --- Mode 1: Flash Quiz ---
+    function renderFlash(word) {
+      const others = shuffle(state.words.filter(w => w.id !== word.id)).slice(0, 3);
+      const options = shuffle([word, ...others]);
+
+      document.getElementById('playContainer').innerHTML = `
+        <div class="prompt-card">
+          <div class="mode-pill">⚡ Молния перевода</div>
+          <div class="prompt-word">${escapeHtml(formatSr(word))}</div>
+          <button class="mini-pill" id="stepSpeakBtn">🔊 Озвучить</button>
+        </div>
+        <div class="options-list">
+          ${options.map(o => `<button class="opt-btn" data-id="${o.id}">${escapeHtml(o.ru)}</button>`).join('')}
+        </div>
+      `;
+
+      document.getElementById('stepSpeakBtn').onclick = () => speakSr(word.lat);
+      let locked = false;
+      document.querySelector('.options-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('.opt-btn');
+        if (!btn || locked) return;
+        locked = true;
+        const ok = btn.dataset.id === word.id;
+        btn.classList.add(ok ? 'correct' : 'wrong');
+        if (!ok) {
+          const rightBtn = document.querySelector(`.opt-btn[data-id="${word.id}"]`);
+          if (rightBtn) rightBtn.classList.add('correct');
+        }
+        recordAnswer(word, ok);
+        setTimeout(nextStep, ok ? 650 : 1250);
+      });
+    }
+
+    // --- Mode 2: Dictation / Spelling Trainer ---
+    function renderDictation(word) {
+      const targetScript = activeTargetScript(word);
+      const expected = targetScript === 'cyr' ? word.cyr : word.lat;
+      const keys = targetScript === 'cyr'
+        ? ['ч', 'ћ', 'ђ', 'ш', 'ж', 'љ', 'њ', 'џ', 'ј']
+        : ['č', 'ć', 'đ', 'š', 'ž'];
+
+      let hintCount = 0;
+      let hadError = false;
+
+      document.getElementById('playContainer').innerHTML = `
+        <div class="prompt-card">
+          <div class="mode-pill">✍️ Письмо (${targetScript === 'cyr' ? 'Ћирилица' : 'Latinica'})</div>
+          <div class="prompt-word">${escapeHtml(word.ru)}</div>
+          <div style="display:flex; gap:8px; justify-content:center; margin-top:8px;">
+            <button class="mini-pill" id="dictSpeak">🔊 Прослушать</button>
+            <button class="mini-pill" id="dictHint">💡 Буква</button>
+          </div>
+          <div id="dictFeedback"></div>
+        </div>
+        <input class="input" id="dictInput" placeholder="Напиши по-сербски..." autocomplete="off" autocapitalize="off" spellcheck="false" style="font-size:18px; text-align:center; font-weight:700;" />
+        <div class="sr-keyboard">
+          ${keys.map(k => `<button type="button" class="key-btn" data-ch="${k}">${k}</button>`).join('')}
+        </div>
+        <button class="btn btn-primary" id="dictCheckBtn">Проверить</button>
+      `;
+
+      const inp = document.getElementById('dictInput');
+      const fb = document.getElementById('dictFeedback');
+      inp.focus();
+
+      document.getElementById('dictSpeak').onclick = () => speakSr(word.lat);
+      document.getElementById('dictHint').onclick = () => {
+        hintCount = Math.min(expected.length, hintCount + 1);
+        inp.value = expected.slice(0, hintCount);
+        inp.focus();
+      };
+
+      document.querySelector('.sr-keyboard').addEventListener('click', (e) => {
+        const b = e.target.closest('.key-btn');
+        if (!b) return;
+        const ch = b.dataset.ch;
+        const start = inp.selectionStart ?? inp.value.length;
+        const end = inp.selectionEnd ?? inp.value.length;
+        inp.value = inp.value.slice(0, start) + ch + inp.value.slice(end);
+        inp.focus();
+        inp.setSelectionRange(start + ch.length, start + ch.length);
+      });
+
+      function check() {
+        const val = inp.value.trim();
+        if (!val) return;
+        const cleanVal = val.toLowerCase();
+        const cleanExp = expected.toLowerCase();
+        const otherExp = (targetScript === 'cyr' ? word.lat : word.cyr).toLowerCase();
+
+        if (cleanVal === cleanExp) {
+          fb.innerHTML = `<div class="diff-box ch-ok">✓ Отлично: ${escapeHtml(expected)}</div>`;
+          speakSr(word.lat);
+          recordAnswer(word, !hadError);
+          setTimeout(nextStep, 800);
+          return;
+        }
+
+        if (cleanVal === otherExp) {
+          fb.innerHTML = `<div class="diff-box" style="color:var(--warn);">Верно, но нужен другой алфавит: <b>${escapeHtml(expected)}</b></div>`;
+          return;
+        }
+
+        hadError = true;
+        let diffHtml = '';
+        const maxLen = Math.max(expected.length, val.length);
+        for (let i = 0; i < maxLen; i++) {
+          const eCh = expected[i] || '';
+          const vCh = val[i] || '·';
+          if (eCh.toLowerCase() === vCh.toLowerCase()) {
+            diffHtml += `<span class="ch-ok">${escapeHtml(eCh)}</span>`;
+          } else {
+            diffHtml += `<span class="ch-bad">${escapeHtml(eCh || vCh)}</span>`;
+          }
+        }
+        fb.innerHTML = `
+          <div class="diff-box">${diffHtml}</div>
+          <div style="font-size:12px; color:var(--muted); margin-top:5px;">Перепиши слово правильно для закрепления</div>
+        `;
+        inp.value = '';
+        inp.focus();
+      }
+
+      document.getElementById('dictCheckBtn').onclick = check;
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') check();
+      });
+    }
+
+    // --- Mode 3: Scramble ---
+    function renderScramble(word) {
+      const targetScript = activeTargetScript(word);
+      const expected = targetScript === 'cyr' ? word.cyr : word.lat;
+      const chars = expected.split('');
+      const shuffled = shuffle(chars.map((c, i) => ({ c, i })));
+      let picked = [];
+
+      document.getElementById('playContainer').innerHTML = `
+        <div class="prompt-card">
+          <div class="mode-pill">🧩 Сборка слова</div>
+          <div class="prompt-word">${escapeHtml(word.ru)}</div>
+        </div>
+        <div class="slots-box" id="slotsBox"></div>
+        <div class="letters-pool" id="poolBox"></div>
+        <div class="row-2">
+          <button class="btn btn-secondary" id="scrambleClear">Сброс</button>
+          <button class="btn btn-primary" id="scrambleHint">💡 Подсказка</button>
+        </div>
+      `;
+
+      const slotsBox = document.getElementById('slotsBox');
+      const poolBox = document.getElementById('poolBox');
+
+      function draw() {
+        slotsBox.innerHTML = picked.map((p, idx) =>
+          `<button class="tile" data-slot="${idx}">${escapeHtml(p.c === ' ' ? '␣' : p.c)}</button>`
+        ).join('');
+
+        poolBox.innerHTML = shuffled.map(item => {
+          const used = picked.some(p => p.i === item.i);
+          return `<button class="tile ${used ? 'used' : ''}" data-pool="${item.i}">${escapeHtml(item.c === ' ' ? '␣' : item.c)}</button>`;
+        }).join('');
+
+        const current = picked.map(p => p.c).join('');
+        if (current.length === expected.length) {
+          const ok = current.toLowerCase() === expected.toLowerCase();
+          if (ok) {
+            speakSr(word.lat);
+            recordAnswer(word, true);
+            setTimeout(nextStep, 650);
+          } else {
+            showToast('Неверный порядок букв');
+            picked = [];
+            setTimeout(draw, 350);
+          }
+        }
+      }
+
+      poolBox.addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-pool]');
+        if (!b) return;
+        const idx = Number(b.dataset.pool);
+        const item = shuffled.find(x => x.i === idx);
+        if (item) {
+          picked.push(item);
+          draw();
+        }
+      });
+
+      slotsBox.addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-slot]');
+        if (!b) return;
+        picked.splice(Number(b.dataset.slot), 1);
+        draw();
+      });
+
+      document.getElementById('scrambleClear').onclick = () => {
+        picked = [];
+        draw();
+      };
+
+      document.getElementById('scrambleHint').onclick = () => {
+        const nextIdx = picked.length;
+        if (nextIdx >= expected.length) return;
+        const neededChar = expected[nextIdx];
+        const candidate = shuffled.find(item => item.c === neededChar && !picked.some(p => p.i === item.i));
+        if (candidate) {
+          picked.push(candidate);
+          draw();
+        }
+      };
+
+      draw();
+    }
+
+    // --- Mode 4: Blitz Swipe Card ---
+    function renderSwipe(word) {
+      let revealed = false;
+
+      document.getElementById('playContainer').innerHTML = `
+        <div class="prompt-card" id="swipeCard" style="min-height:210px; display:flex; flex-direction:column; justify-content:center; align-items:center;">
+          <div class="mode-pill">🃏 Блиц-карточка</div>
+          <div class="prompt-word">${escapeHtml(formatSr(word))}</div>
+          <div class="prompt-sub" id="swipeTranslation">Нажми на карточку, чтобы увидеть перевод</div>
+          <button class="mini-pill" id="swipeSpeak" style="margin-top:12px;">🔊 Озвучить</button>
+        </div>
+        <div class="row-2">
+          <button class="btn btn-bad" id="swipeNo">← Повторить</button>
+          <button class="btn btn-good" id="swipeYes">Знаю →</button>
+        </div>
+      `;
+
+      const card = document.getElementById('swipeCard');
+      const tr = document.getElementById('swipeTranslation');
+
+      card.addEventListener('click', (e) => {
+        if (e.target.id === 'swipeSpeak') return;
+        revealed = !revealed;
+        tr.textContent = revealed ? word.ru : 'Нажми на карточку, чтобы увидеть перевод';
+        tr.style.fontWeight = revealed ? '800' : '400';
+        tr.style.color = revealed ? 'var(--text)' : 'var(--muted)';
+      });
+
+      document.getElementById('swipeSpeak').onclick = () => speakSr(word.lat);
+
+      function answer(ok) {
+        card.style.transform = `translateX(${ok ? '110%' : '-110%'}) rotate(${ok ? '8deg' : '-8deg'})`;
+        recordAnswer(word, ok);
+        setTimeout(nextStep, 220);
+      }
+
+      document.getElementById('swipeNo').onclick = () => answer(false);
+      document.getElementById('swipeYes').onclick = () => answer(true);
+
+      let startX = 0;
+      card.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+      card.addEventListener('touchmove', (e) => {
+        const dx = e.touches[0].clientX - startX;
+        card.style.transform = `translateX(${dx * 0.6}px) rotate(${dx * 0.03}deg)`;
+      }, { passive: true });
+      card.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - startX;
+        if (dx > 75) answer(true);
+        else if (dx < -75) answer(false);
+        else card.style.transform = '';
+      });
+    }
+
+    // ---------- UTILS ----------
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+      }[m]));
+    }
+
+    function renderAll() {
+      renderHome();
+      renderDict();
+    }
+
+    // ---------- INIT ----------
+    applyTheme(state.theme);
+    updateScriptUI();
+    renderAll();
+  </script>
+</body>
+</html>

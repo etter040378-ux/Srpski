@@ -1,0 +1,27 @@
+{
+  "name": "Речник — Сербский словарь и игры",
+  "short_name": "Речник",
+  "description": "Офлайн-игра для изучения сербских слов со своим словарём, диктантом и виджетом слова дня",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f1117",
+  "theme_color": "#6c8cff",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Слово дня (Виджет)",
+      "short_name": "Слово дня",
+      "url": "./index.html?widget=1",
+      "icons": [{ "src": "./icon.svg", "sizes": "any" }]
+    }
+  ]
+}
