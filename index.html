@@ -1122,6 +1122,13 @@
   }
 
 </style>
+
+  <link rel="manifest" id="pwaManifestLink" />
+  <link rel="apple-touch-icon" id="pwaAppleIconLink" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Речник" />
+
 </head>
 <body>
 <div id="toast" class="toast"></div>
@@ -1149,9 +1156,12 @@
         <small id="subtitleText">Сербский словарь и игры</small>
       </div>
     </div>
-    <div class="script-toggle" id="scriptToggle">
-      <button type="button" data-script="lat" class="active">Lat</button>
-      <button type="button" data-script="cyr">Ћир</button>
+    <div class="row" style="gap:6px;">
+      <button type="button" class="btn small secondary hidden" id="installPwaBtn">📲 Установить</button>
+      <div class="script-toggle" id="scriptToggle">
+        <button type="button" data-script="lat" class="active">Lat</button>
+        <button type="button" data-script="cyr">Ћир</button>
+      </div>
     </div>
   </div>
 
@@ -3052,5 +3062,93 @@
   }
 })();
 </script>
+
+<script>
+(function() {
+  try {
+    // Generate SVG icon as data URL for both manifest and apple-touch-icon
+    const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#6366f1"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="250">🇷🇸</text></svg>`;
+    const iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgIcon);
+
+    const appleLink = document.getElementById("pwaAppleIconLink");
+    if (appleLink) appleLink.href = iconUrl;
+
+    const manifestObj = {
+      name: "Речник — Сербский словарь и игры",
+      short_name: "Речник",
+      description: "Сербский словарь, карточки и мини-игры (Lat / Ћир)",
+      start_url: "./",
+      display: "standalone",
+      background_color: "#0f172a",
+      theme_color: "#6366f1",
+      icons: [
+        {
+          src: iconUrl,
+          sizes: "192x192 512x512",
+          type: "image/svg+xml",
+          purpose: "any maskable"
+        }
+      ]
+    };
+
+    const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+    const manifestUrl = URL.createObjectURL(manifestBlob);
+    const manifestLink = document.getElementById("pwaManifestLink");
+    if (manifestLink) manifestLink.href = manifestUrl;
+
+    // Register lightweight service worker from Blob when on http/https
+    if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")) {
+      const swCode = `
+        const CACHE_NAME = "recnik-pwa-v1";
+        self.addEventListener("install", (event) => {
+          self.skipWaiting();
+          event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(["./"])));
+        });
+        self.addEventListener("activate", (event) => {
+          event.waitUntil(self.clients.claim());
+        });
+        self.addEventListener("fetch", (event) => {
+          if (event.request.method !== "GET") return;
+          event.respondWith(
+            caches.match(event.request).then((cached) => cached || fetch(event.request).then((res) => {
+              const copy = res.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
+              return res;
+            }).catch(() => cached))
+          );
+        });
+      `;
+      const swBlob = new Blob([swCode], { type: "application/javascript" });
+      const swUrl = URL.createObjectURL(swBlob);
+      navigator.serviceWorker.register(swUrl).catch(() => {});
+    }
+
+    let deferredPrompt = null;
+    const installBtn = document.getElementById("installPwaBtn");
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (installBtn) installBtn.classList.remove("hidden");
+    });
+
+    if (installBtn) {
+      installBtn.addEventListener("click", async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        installBtn.classList.add("hidden");
+      });
+    }
+
+    window.addEventListener("appinstalled", () => {
+      deferredPrompt = null;
+      if (installBtn) installBtn.classList.add("hidden");
+    });
+  } catch (_) {}
+})();
+</script>
+
 </body>
 </html>
