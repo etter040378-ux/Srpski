@@ -1,1868 +1,2656 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="dark">
+<html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f1117" id="metaThemeColor" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Речник" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
-  <title>Речник — Сербский словарь и игры</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1e4e79" id="metaThemeColor" />
+  <title>Речник — Твой сербский тренажёр</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
   <style>
-    :root, [data-theme="dark"] {
-      --bg: #0f1117;
-      --bg-elevated: #171b26;
-      --card: #1d2230;
-      --card-2: #252b3d;
-      --text: #f3f5f9;
-      --muted: #98a2b3;
-      --border: rgba(255, 255, 255, 0.09);
-      --accent: #6c8cff;
-      --accent-soft: rgba(108, 140, 255, 0.16);
-      --accent-text: #ffffff;
-      --good: #22c55e;
-      --good-soft: rgba(34, 197, 94, 0.16);
-      --warn: #f59e0b;
-      --warn-soft: rgba(245, 158, 11, 0.16);
-      --bad: #ef4444;
-      --bad-soft: rgba(239, 68, 68, 0.16);
-      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-      --radius: 18px;
-      --safe-top: env(safe-area-inset-top, 0px);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    /* Темы: светлая (по умолчанию), тёмная и розовая */
+    :root,
+    [data-theme="light"] {
+      --bg-outer: #e9e4dc;
+      --bg-paper: #f7f4ef;
+      --card-surface: #ffffff;
+      --card-soft: #f5f2ec;
+      --ink-main: #1c222d;
+      --ink-muted: #646e7d;
+      --border-soft: rgba(214, 208, 198, 0.85);
+      --accent-primary: #d94e34;
+      --accent-primary-hover: #c34229;
+      --accent-secondary: #1e4e79;
+      --accent-success: #2b7a5b;
+      --accent-warning: #d9821b;
     }
 
-    [data-theme="light"] {
-      --bg: #f4f6fb;
-      --bg-elevated: #ffffff;
-      --card: #ffffff;
-      --card-2: #eef2f8;
-      --text: #111827;
-      --muted: #667085;
-      --border: rgba(17, 24, 39, 0.09);
-      --accent: #3b66f5;
-      --accent-soft: rgba(59, 102, 245, 0.12);
-      --accent-text: #ffffff;
-      --good: #16a34a;
-      --good-soft: rgba(22, 163, 74, 0.12);
-      --warn: #d97706;
-      --warn-soft: rgba(217, 119, 6, 0.14);
-      --bad: #dc2626;
-      --bad-soft: rgba(220, 38, 38, 0.12);
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+    [data-theme="dark"] {
+      --bg-outer: #0b0e14;
+      --bg-paper: #121722;
+      --card-surface: #1a2130;
+      --card-soft: #222b3e;
+      --ink-main: #f1f5f9;
+      --ink-muted: #94a3b8;
+      --border-soft: rgba(148, 163, 184, 0.16);
+      --accent-primary: #ef6449;
+      --accent-primary-hover: #dc5237;
+      --accent-secondary: #3b82f6;
+      --accent-success: #34d399;
+      --accent-warning: #fbbf24;
     }
 
     [data-theme="pink"] {
-      --bg: #fff2f7;
-      --bg-elevated: #ffffff;
-      --card: #ffffff;
-      --card-2: #ffe4ef;
-      --text: #3b1326;
-      --muted: #8c526c;
-      --border: rgba(219, 39, 119, 0.14);
-      --accent: #e11d74;
-      --accent-soft: rgba(225, 29, 116, 0.12);
-      --accent-text: #ffffff;
-      --good: #16a34a;
-      --good-soft: rgba(22, 163, 74, 0.12);
-      --warn: #d97706;
-      --warn-soft: rgba(217, 119, 6, 0.14);
-      --bad: #e11d48;
-      --bad-soft: rgba(225, 29, 72, 0.12);
-      --shadow: 0 10px 26px rgba(225, 29, 116, 0.11);
+      --bg-outer: #f5dce6;
+      --bg-paper: #fff5f9;
+      --card-surface: #ffffff;
+      --card-soft: #ffe8f1;
+      --ink-main: #2d1420;
+      --ink-muted: #7c4d63;
+      --border-soft: rgba(244, 143, 177, 0.35);
+      --accent-primary: #db2777;
+      --accent-primary-hover: #be185d;
+      --accent-secondary: #9d174d;
+      --accent-success: #15803d;
+      --accent-warning: #d97706;
     }
 
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-outer);
+      color: var(--ink-main);
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100dvh;
+      background-color: var(--bg-paper);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16);
+      transition: background-color 0.25s ease;
+    }
+
+    .themed-card {
+      background-color: var(--card-surface);
+      border: 1px solid var(--border-soft);
+      color: var(--ink-main);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .themed-soft {
+      background-color: var(--card-soft);
+      border: 1px solid var(--border-soft);
+    }
+
+    .muted-text {
+      color: var(--ink-muted);
+    }
+
+    .view-section {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      padding-bottom: 90px;
+      animation: fadeSlideUp 0.22s ease-out;
+    }
+
+    .view-section.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .shake {
+      animation: shake 0.35s ease-in-out;
+    }
+
+    @keyframes popScale {
+      0% { transform: scale(0.95); }
+      50% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+
+    .pop {
+      animation: popScale 0.25s ease-out;
+    }
+
+    .btn-press {
+      transition: transform 0.1s ease, background-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
       user-select: none;
     }
 
-    input, textarea, select {
-      user-select: text;
+    .btn-press:active {
+      transform: scale(0.96);
     }
 
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100%;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      transition: background 0.22s ease, color 0.22s ease;
+    .swipe-card {
+      touch-action: pan-y;
+      transition: transform 0.18s ease-out, box-shadow 0.18s ease-out;
+      will-change: transform;
     }
 
-    .app {
-      max-width: 480px;
-      margin: 0 auto;
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      padding-top: calc(10px + var(--safe-top));
-      padding-bottom: calc(84px + var(--safe-bottom));
+    .swipe-card.dragging {
+      transition: none;
     }
 
-    /* Header */
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 6px 16px 12px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: var(--bg);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-weight: 800;
-      font-size: 19px;
-      letter-spacing: -0.3px;
-    }
-
-    .brand-badge {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      background: var(--accent);
-      color: var(--accent-text);
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .top-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .seg {
-      display: inline-flex;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 3px;
-    }
-
-    .seg button {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 8px;
-      border-radius: 9px;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-
-    .seg button.active {
-      background: var(--accent);
-      color: var(--accent-text);
-    }
-
-    .icon-btn {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      border-radius: 12px;
-      height: 34px;
-      min-width: 34px;
-      padding: 0 9px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .icon-btn:active, .btn:active, .game-tile:active {
-      transform: scale(0.97);
-    }
-
-    /* Screens */
-    .screen {
+    .no-scrollbar::-webkit-scrollbar {
       display: none;
-      padding: 0 16px;
-      flex: 1;
-      animation: fadeIn 0.18s ease;
     }
 
-    .screen.active {
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Компактный режим ?widget=1 */
+    body.widget-mode {
+      background: transparent !important;
+      min-height: auto;
       display: block;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Cards & Widgets */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 15px;
-      box-shadow: var(--shadow);
-      margin-bottom: 12px;
-    }
-
-    /* Mini Word of the Day Widget */
-    .wotd-widget {
-      background: linear-gradient(135deg, var(--accent-soft), var(--card));
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 13px 15px;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow);
-      position: relative;
-    }
-
-    .wotd-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 6px;
-    }
-
-    .wotd-label {
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .wotd-actions {
-      display: flex;
-      gap: 6px;
-    }
-
-    .mini-pill {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 11px;
-      font-weight: 700;
-      border-radius: 999px;
-      padding: 4px 9px;
-      cursor: pointer;
-    }
-
-    .wotd-body {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .wotd-word {
-      font-size: 21px;
-      font-weight: 800;
-      line-height: 1.2;
-    }
-
-    .wotd-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .wotd-ru {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
-      text-align: right;
-    }
-
-    .wotd-tag {
-      display: inline-block;
-      margin-top: 4px;
-      font-size: 11px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--card-2);
-      color: var(--muted);
-    }
-
-    /* Stats strip */
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .stat-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 11px 10px;
-      text-align: center;
-    }
-
-    .stat-val {
-      font-size: 20px;
-      font-weight: 800;
-    }
-
-    .stat-lbl {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    /* Primary Button */
-    .btn {
-      width: 100%;
-      border: 0;
-      border-radius: 15px;
-      padding: 14px 16px;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform 0.12s ease, opacity 0.15s ease;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: var(--accent-text);
-      box-shadow: var(--shadow);
-    }
-
-    .btn-secondary {
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-good {
-      background: var(--good);
-      color: #fff;
-    }
-
-    .btn-bad {
-      background: var(--bad);
-      color: #fff;
-    }
-
-    .btn-sm {
-      padding: 9px 12px;
-      font-size: 13px;
-      border-radius: 12px;
-      width: auto;
-    }
-
-    /* Game Grid */
-    .section-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      margin: 14px 2px 8px;
-    }
-
-    .game-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .game-tile {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      text-align: left;
-      color: var(--text);
-      cursor: pointer;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .game-ico {
-      font-size: 24px;
-    }
-
-    .game-name {
-      font-size: 14px;
-      font-weight: 800;
-    }
-
-    .game-desc {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.3;
-    }
-
-    /* Dictionary */
-    .input, .select {
-      width: 100%;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 13px;
-      padding: 11px 13px;
-      font-size: 15px;
-      outline: none;
-    }
-
-    .input:focus, .select:focus {
-      border-color: var(--accent);
-    }
-
-    .form-grid {
-      display: grid;
-      gap: 8px;
-    }
-
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .word-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 12px 14px;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .word-main {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .word-sr {
-      font-size: 16px;
-      font-weight: 800;
-      word-break: break-word;
-    }
-
-    .word-ru {
-      font-size: 14px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .word-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 6px;
-      align-items: center;
-    }
-
-    .badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--card-2);
-      color: var(--muted);
-    }
-
-    .badge.lvl-good {
-      background: var(--good-soft);
-      color: var(--good);
-    }
-
-    .word-btns {
-      display: flex;
-      gap: 5px;
-      align-items: center;
-    }
-
-    /* Training / Game Play */
-    .play-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .progress-wrap {
-      flex: 1;
-      height: 8px;
-      background: var(--card-2);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-bar {
-      height: 100%;
-      background: var(--accent);
-      width: 0%;
-      transition: width 0.25s ease;
-    }
-
-    .prompt-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 22px 16px;
-      text-align: center;
-      box-shadow: var(--shadow);
-      margin-bottom: 12px;
-      position: relative;
-      touch-action: pan-y;
-      transition: transform 0.18s ease;
-    }
-
-    .mode-pill {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-
-    .prompt-word {
-      font-size: 28px;
-      font-weight: 900;
-      line-height: 1.2;
-      margin: 6px 0;
-      word-break: break-word;
-    }
-
-    .prompt-sub {
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    .options-list {
-      display: grid;
-      gap: 9px;
-    }
-
-    .opt-btn {
-      width: 100%;
-      text-align: left;
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      color: var(--text);
-      padding: 14px 15px;
-      border-radius: 15px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .opt-btn.correct {
-      background: var(--good-soft);
-      border-color: var(--good);
-      color: var(--good);
-    }
-
-    .opt-btn.wrong {
-      background: var(--bad-soft);
-      border-color: var(--bad);
-      color: var(--bad);
-    }
-
-    /* Scramble tiles */
-    .slots-box {
-      min-height: 50px;
-      background: var(--card-2);
-      border: 1.5px dashed var(--border);
-      border-radius: 15px;
-      padding: 8px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .letters-pool {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 7px;
-      margin-bottom: 12px;
-    }
-
-    .tile {
-      min-width: 38px;
-      height: 42px;
-      padding: 0 11px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 18px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: var(--shadow);
-    }
-
-    .tile.used {
-      opacity: 0.25;
-      pointer-events: none;
-    }
-
-    /* Dictation / Spelling Trainer */
-    .sr-keyboard {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      justify-content: center;
-      margin: 10px 0;
-    }
-
-    .key-btn {
-      min-width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .diff-box {
-      margin-top: 10px;
-      padding: 10px;
-      border-radius: 13px;
-      background: var(--card-2);
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      word-break: break-all;
-    }
-
-    .ch-ok { color: var(--good); }
-    .ch-bad { color: var(--bad); text-decoration: underline; }
-
-    /* Bottom Navigation */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 480px;
-      background: var(--bg-elevated);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 6px 8px calc(6px + var(--safe-bottom));
-      z-index: 30;
-    }
-
-    .nav-btn {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 5px 2px;
-      cursor: pointer;
-    }
-
-    .nav-btn.active {
-      color: var(--accent);
-    }
-
-    .nav-ico {
-      font-size: 19px;
-      line-height: 1;
-    }
-
-    /* Theme selector cards */
-    .theme-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .theme-card {
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 8px;
-      text-align: center;
-      cursor: pointer;
-      background: var(--card-2);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .theme-card.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .swatch {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      margin: 0 auto 6px;
-      border: 2px solid rgba(128,128,128,0.3);
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      top: calc(14px + var(--safe-top));
-      left: 50%;
-      transform: translateX(-50%) translateY(-80px);
-      background: var(--text);
-      color: var(--bg);
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 800;
-      z-index: 100;
-      transition: transform 0.22s ease;
-      pointer-events: none;
-      max-width: 90%;
-      text-align: center;
-    }
-
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* Modal / Sheet for Widget Embed / Pin Preview */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 60;
-      padding: 12px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-sheet {
-      width: 100%;
-      max-width: 460px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 18px;
-      box-shadow: var(--shadow);
-    }
-
-    /* Pure Mini-Widget Mode (?widget=1) */
-    body.widget-only .app {
-      padding: 10px;
+    body.widget-mode .app-shell {
+      max-width: 100%;
       min-height: auto;
+      box-shadow: none;
+      background: transparent;
+      padding: 8px;
     }
-    body.widget-only .topbar,
-    body.widget-only .bottom-nav,
-    body.widget-only #homeMainContent {
+
+    body.widget-mode header,
+    body.widget-mode nav,
+    body.widget-mode #view-home > :not(#wodWidgetCard),
+    body.widget-mode #view-dict,
+    body.widget-mode #view-game,
+    body.widget-mode #view-summary {
       display: none !important;
     }
-    body.widget-only .wotd-widget {
-      margin: 0;
+
+    body.widget-mode #view-home {
+      display: block !important;
+      padding: 0 !important;
     }
   </style>
 </head>
 <body>
-  <div class="toast" id="toast"></div>
-
-  <div class="app">
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-badge">Р</div>
-        <span>Речник</span>
+  <div class="app-shell" id="appShell">
+    <!-- Тост-уведомление -->
+    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-2 transition-all duration-200 max-w-[92vw]">
+      <div class="bg-slate-900 text-white text-sm font-medium px-4 py-2.5 rounded-2xl shadow-lg flex items-center gap-2">
+        <span id="toastIcon">✨</span>
+        <span id="toastText">Сохранено</span>
       </div>
-      <div class="top-controls">
-        <div class="seg" id="scriptSwitch" title="Алфавит">
-          <button data-script="lat" class="active">Lat</button>
-          <button data-script="cyr">Ћир</button>
-          <button data-script="mix">Микс</button>
+    </div>
+
+    <!-- ВЕРХНЯЯ ШАПКА -->
+    <header class="sticky top-0 z-20 themed-card border-x-0 border-t-0 px-3.5 py-2.5 flex items-center justify-between gap-2 backdrop-blur-md">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-9 h-9 rounded-2xl text-white font-extrabold flex items-center justify-center shadow-sm text-base shrink-0" style="background-color: var(--accent-primary);">
+          Рч
         </div>
-        <button class="icon-btn" id="quickThemeBtn" title="Сменить тему">🎨</button>
+        <div class="min-w-0">
+          <h1 class="text-base font-extrabold leading-tight tracking-tight truncate">Речник</h1>
+          <p class="text-[11px] font-medium muted-text leading-none mt-0.5 truncate">Српски тренажёр</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- Переключатель темы: светлая / тёмная / розовая -->
+        <button type="button" id="themeCycleBtn" class="btn-press themed-soft px-2.5 py-1.5 rounded-2xl text-xs font-bold flex items-center gap-1" title="Сменить тему (Светлая / Тёмная / Розовая)">
+          <span id="themeIcon">☀️</span>
+          <span id="themeShortLabel" class="hidden sm:inline">Светлая</span>
+        </button>
+
+        <!-- Переключатель алфавита: Lat / Ћир / Микс -->
+        <div class="themed-soft p-0.5 rounded-2xl flex items-center text-[11px] font-bold" role="group" aria-label="Выбор алфавита">
+          <button type="button" data-script="lat" class="script-btn px-2 py-1 rounded-xl transition-all">Lat</button>
+          <button type="button" data-script="cyr" class="script-btn px-2 py-1 rounded-xl transition-all">Ћир</button>
+          <button type="button" data-script="mix" class="script-btn px-2 py-1 rounded-xl transition-all">Микс</button>
+        </div>
       </div>
     </header>
 
-    <!-- HOME SCREEN -->
-    <main class="screen active" id="screen-home">
-      <!-- Mini Word of the Day Widget -->
-      <section class="wotd-widget" id="wotdWidget">
-        <div class="wotd-top">
-          <div class="wotd-label">✨ Слово дня</div>
-          <div class="wotd-actions">
-            <button class="mini-pill" id="wotdSpeakBtn" title="Озвучить">🔊</button>
-            <button class="mini-pill" id="wotdNextBtn" title="Другое слово">↻</button>
-            <button class="mini-pill" id="wotdPinBtn" title="Вынести мини-виджет">📌 Виджет</button>
+    <!-- =========================================================
+         ЭКРАН 1: ГЛАВНАЯ / СЛОВО ДНЯ / РЕЙД И МИНИ-ИГРЫ
+    ========================================================== -->
+    <main id="view-home" class="view-section active px-4 pt-3.5 gap-4">
+      <!-- Виджет «Слово дня» -->
+      <section id="wodWidgetCard" class="themed-card rounded-3xl p-4 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider" style="color: var(--accent-primary);">
+            <span>📌</span>
+            <span>Слово дня</span>
+          </span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="wodSpeakBtn" class="btn-press themed-soft w-8 h-8 rounded-xl flex items-center justify-center text-sm" title="Озвучить слово дня">
+              🔊
+            </button>
+            <button type="button" id="wodRefreshBtn" class="btn-press themed-soft w-8 h-8 rounded-xl flex items-center justify-center text-sm" title="Другое слово дня">
+              ↻
+            </button>
+            <a id="wodOpenLink" href="?widget=1" target="_blank" rel="noopener" class="btn-press themed-soft px-2.5 h-8 rounded-xl flex items-center justify-center text-[11px] font-bold muted-text" title="Открыть компактный виджет">
+              Виджет ↗
+            </a>
           </div>
         </div>
-        <div class="wotd-body">
-          <div>
-            <div class="wotd-word" id="wotdSr">—</div>
-            <div class="wotd-sub" id="wotdAlt">—</div>
+
+        <div class="flex items-baseline justify-between gap-3">
+          <div class="min-w-0">
+            <div id="wodSrMain" class="text-2xl font-black tracking-tight truncate">—</div>
+            <div id="wodSrAlt" class="text-xs font-semibold muted-text mt-0.5 truncate">—</div>
           </div>
+          <div class="text-right shrink-0">
+            <div id="wodRu" class="text-base font-extrabold" style="color: var(--accent-secondary);">—</div>
+            <div id="wodCategory" class="text-[11px] font-medium muted-text">—</div>
+          </div>
+        </div>
+        <p id="wodNote" class="text-xs muted-text mt-2 italic line-clamp-2"></p>
+      </section>
+
+      <!-- Дневной ритм и серия (streak) -->
+      <section class="themed-card rounded-3xl p-4 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
           <div>
-            <div class="wotd-ru" id="wotdRu">—</div>
-            <div style="text-align:right"><span class="wotd-tag" id="wotdTag">словарь</span></div>
+            <span class="text-[11px] font-bold uppercase tracking-wider muted-text">Сегодняшний ритм</span>
+            <h2 class="text-lg font-extrabold mt-0.5" id="dailyGoalTitle">0 из 10 слов пройдено</h2>
+          </div>
+          <div class="flex items-center gap-1.5 bg-amber-500/15 border border-amber-500/30 px-3 py-1.5 rounded-2xl">
+            <span class="text-lg">🔥</span>
+            <div class="leading-tight">
+              <div class="text-sm font-extrabold text-amber-600 dark:text-amber-400" id="streakCount">1 дн.</div>
+              <div class="text-[10px] font-semibold text-amber-700/80 dark:text-amber-300/80">серия</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-full h-3 themed-soft rounded-full overflow-hidden">
+          <div id="dailyProgressBar" class="h-full rounded-full transition-all duration-500" style="width: 0%; background: linear-gradient(90deg, var(--accent-primary), var(--accent-warning));"></div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 mt-3.5 pt-3 border-t border-[var(--border-soft)] text-center">
+          <div class="themed-soft rounded-2xl p-2">
+            <div class="text-base font-extrabold" style="color: var(--accent-primary);" id="statDueCount">0</div>
+            <div class="text-[11px] font-medium muted-text">На сегодня</div>
+          </div>
+          <div class="themed-soft rounded-2xl p-2">
+            <div class="text-base font-extrabold" style="color: var(--accent-secondary);" id="statTotalCount">0</div>
+            <div class="text-[11px] font-medium muted-text">Всего слов</div>
+          </div>
+          <div class="themed-soft rounded-2xl p-2">
+            <div class="text-base font-extrabold" style="color: var(--accent-success);" id="statMasteredCount">0</div>
+            <div class="text-[11px] font-medium muted-text">В крови</div>
           </div>
         </div>
       </section>
 
-      <div id="homeMainContent">
-        <div class="stats-row">
-          <div class="stat-box">
-            <div class="stat-val" id="statDue">0</div>
-            <div class="stat-lbl">На сегодня</div>
+      <!-- Главная кнопка Ежедневного рейда -->
+      <section class="rounded-3xl p-5 text-white shadow-md relative overflow-hidden" style="background: linear-gradient(135deg, #1e4e79 0%, #163756 60%, #0f2438 100%);">
+        <div class="relative z-10">
+          <div class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-xs text-xs font-semibold px-3 py-1 rounded-full mb-2">
+            <span>⚔️</span>
+            <span id="raidBadgeText">Готово к тренировке</span>
           </div>
-          <div class="stat-box">
-            <div class="stat-val" id="statStreak">0🔥</div>
-            <div class="stat-lbl">Серия дней</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val" id="statMastered">0</div>
-            <div class="stat-lbl">Выучено</div>
-          </div>
-        </div>
+          <h2 class="text-xl font-extrabold leading-snug">Ежедневный рейд по словарю</h2>
+          <p class="text-xs text-blue-100/90 mt-1 leading-relaxed">
+            Умный микс классических и новых мини-игр по твоим словам с интервальным повторением.
+          </p>
 
-        <button class="btn btn-primary" id="startRaidBtn">
-          ⚡ Ежедневный рейд (<span id="raidCountLbl">0</span>)
-        </button>
-
-        <div class="section-title">Тренажёры</div>
-        <div class="game-grid">
-          <button class="game-tile" data-mode="flash">
-            <span class="game-ico">⚡</span>
-            <span class="game-name">Молния</span>
-            <span class="game-desc">Выбор перевода из 4 вариантов</span>
-          </button>
-          <button class="game-tile" data-mode="dictation">
-            <span class="game-ico">✍️</span>
-            <span class="game-name">Письмо</span>
-            <span class="game-desc">Правописание и диктант слов</span>
-          </button>
-          <button class="game-tile" data-mode="scramble">
-            <span class="game-ico">🧩</span>
-            <span class="game-name">Сборка</span>
-            <span class="game-desc">Собери слово из букв</span>
-          </button>
-          <button class="game-tile" data-mode="swipe">
-            <span class="game-ico">🃏</span>
-            <span class="game-name">Блиц-карточки</span>
-            <span class="game-desc">Свайпай: знаю или повторить</span>
+          <button type="button" id="startRaidBtn" class="btn-press mt-4 w-full text-white font-extrabold text-base py-3.5 px-5 rounded-2xl shadow-lg flex items-center justify-center gap-2" style="background-color: var(--accent-primary);">
+            <span>Начать рейд</span>
+            <span class="bg-black/25 text-xs px-2.5 py-0.5 rounded-xl" id="raidQueuePill">8 слов</span>
           </button>
         </div>
+      </section>
 
-        <div class="card" style="margin-top:12px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
-          <div>
-            <div style="font-weight:800; font-size:14px;">📲 Офлайн-приложение</div>
-            <div style="font-size:12px; color:var(--muted);" id="offlineStatusText">Работает без интернета • Словарь в памяти телефона</div>
-          </div>
-          <button class="btn btn-secondary btn-sm" id="installAppBtn" style="display:none;">Установить</button>
-        </div>
-      </div>
-    </main>
-
-    <!-- PLAY SCREEN -->
-    <main class="screen" id="screen-play">
-      <div class="play-head">
-        <button class="icon-btn" id="exitPlayBtn">✕</button>
-        <div class="progress-wrap"><div class="progress-bar" id="playProgress"></div></div>
-        <div class="badge" id="playCounter">1/10</div>
-      </div>
-      <div id="playContainer"></div>
-    </main>
-
-    <!-- DICTIONARY SCREEN -->
-    <main class="screen" id="screen-dict">
-      <div class="card">
-        <div style="font-weight:800; font-size:15px; margin-bottom:9px;">➕ Добавить слово в свой словарь</div>
-        <div class="form-grid">
-          <input class="input" id="addSrInput" placeholder="Сербское слово (латиница или ћирилица)" autocomplete="off" />
-          <input class="input" id="addRuInput" placeholder="Перевод на русский" autocomplete="off" />
-          <div class="row-2">
-            <input class="input" id="addTagInput" placeholder="Тег (напр. Еда, Глаголы)" autocomplete="off" />
-            <button class="btn btn-primary" id="addWordBtn">Сохранить</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="row-2" style="margin-bottom:10px;">
-        <input class="input" id="searchInput" placeholder="🔍 Поиск слова..." />
-        <select class="select" id="filterSelect">
-          <option value="all">Все слова</option>
-          <option value="due">На повторение</option>
-          <option value="hard">Сложные 🔥</option>
-          <option value="mastered">Выученные</option>
-        </select>
-      </div>
-
-      <div id="dictList"></div>
-    </main>
-
-    <!-- SETTINGS & WIDGET SCREEN -->
-    <main class="screen" id="screen-settings">
-      <div class="card">
-        <div style="font-weight:800; font-size:15px;">🎨 Тема оформления</div>
-        <div class="theme-grid" id="themeGrid">
-          <button class="theme-card" data-theme="dark">
-            <div class="swatch" style="background:#0f1117;"></div>
-            Тёмная
-          </button>
-          <button class="theme-card" data-theme="light">
-            <div class="swatch" style="background:#f4f6fb;"></div>
-            Светлая
-          </button>
-          <button class="theme-card" data-theme="pink">
-            <div class="swatch" style="background:#ff9ec7;"></div>
-            Розовая
-          </button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div style="font-weight:800; font-size:15px; margin-bottom:6px;">📌 Маленький виджет «Слово дня»</div>
-        <div style="font-size:13px; color:var(--muted); line-height:1.45; margin-bottom:10px;">
-          Ты можешь вынести компактный виджет слова дня прямо на экран телефона:
-          <br>1. Нажми кнопку ниже, чтобы открыть <b>мини-режим виджета</b>.
-          <br>2. В меню браузера выбери <b>«Добавить на главный экран»</b> (или на iOS/Android через <i>Widgy / Hermit / Web Widget</i> вставь ссылку с <code>?widget=1</code>).
-        </div>
-        <div class="row-2">
-          <button class="btn btn-primary btn-sm" id="openMiniWidgetBtn" style="width:100%;">Открыть мини-виджет</button>
-          <button class="btn btn-secondary btn-sm" id="copyWidgetUrlBtn" style="width:100%;">Копировать URL</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div style="font-weight:800; font-size:15px; margin-bottom:6px;">💾 Резервная копия словаря</div>
-        <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">
-          Все слова хранятся локально офлайн. Можно выгрузить JSON-файл или загрузить его обратно.
-        </div>
-        <div class="row-2">
-          <button class="btn btn-secondary btn-sm" id="exportBtn" style="width:100%;">⬇ Экспорт JSON</button>
-          <label class="btn btn-secondary btn-sm" style="width:100%; cursor:pointer;">
-            ⬆ Импорт JSON
-            <input type="file" id="importInput" accept=".json" style="display:none;" />
+      <!-- Все мини-игры: прежние + 4 новые -->
+      <section>
+        <div class="flex items-center justify-between mb-2.5 px-1">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider muted-text">Мини-игры</h3>
+          <label class="flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
+            <input type="checkbox" id="hardOnlyToggle" class="rounded w-4 h-4" />
+            <span>Только сложные 🔥</span>
           </label>
         </div>
-      </div>
+
+        <div class="grid grid-cols-1 gap-2.5">
+          <!-- Новая игра 1: Ложный друг / Снайпер -->
+          <button type="button" data-mode="sniper" class="mode-start-btn btn-press themed-card hover:opacity-95 rounded-2xl p-3.5 flex items-center gap-3.5 text-left shadow-2xs">
+            <div class="w-11 h-11 rounded-2xl bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center text-xl shrink-0">🎯</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="font-bold text-sm truncate">Ложный друг / Снайпер</span>
+                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-rose-500/15 text-rose-600 dark:text-rose-400">5 сек</span>
+              </div>
+              <div class="text-xs muted-text truncate">Ловушки на звучание и буквы • промах ставит 🔥</div>
+            </div>
+            <span class="muted-text font-bold">→</span>
+          </button>
+
+          <!-- Новая игра 2: Алфавитный дуэлянт -->
+          <button type="button" data-mode="duelist" class="mode-start-btn btn-press themed-card hover:opacity-95 rounded-2xl p-3.5 flex items-center gap-3.5 text-left shadow-2xs">
+            <div class="w-11 h-11 rounded-2xl bg-violet-500/15 text-violet-600 dark:text-violet-400 flex items-center justify-center text-xl shrink-0">⚔️</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="font-bold text-sm truncate">Алфавитный дуэлянт</span>
+                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-violet-500/15 text-violet-600 dark:text-violet-400">Lat ↔ Ћир</span>
+              </div>
+              <div class="text-xs muted-text truncate">Найди точный двойник в другом алфавите среди подмен</div>
+            </div>
+            <span class="muted-text font-bold">→</span>
+          </button>
+
+          <!-- Новая игра 3: Собери пару -->
+          <button type="button" data-mode="pairs" class="mode-start-btn btn-press themed-card hover:opacity-95 rounded-2xl p-3.5 flex items-center gap-3.5 text-left shadow-2xs">
+            <div class="w-11 h-11 rounded-2xl bg-cyan-500/15 text-cyan-700 dark:text-cyan-400 flex items-center justify-center text-xl shrink-0">🃏</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="font-bold text-sm truncate">Собери пару</span>
+                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-700 dark:text-cyan-400">6 карт • ★</span>
+              </div>
+              <div class="text-xs muted-text truncate">Соедини 3 пары слово ↔ перевод на время и звёзды</div>
+            </div>
+            <span class="muted-text font-bold">→</span>
+          </button>
+
+          <!-- Новая игра 4: Угадай по первой букве -->
+          <button type="button" data-mode="firstletter" class="mode-start-btn btn-press themed-card hover:opacity-95 rounded-2xl p-3.5 flex items-center gap-3.5 text-left shadow-2xs">
+            <div class="w-11 h-11 rounded-2xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xl shrink-0">🔎</div>
+            <div class="flex-1 min-w-0">
+              <div class="font-bold text-sm truncate">Угадай по первой букве</div>
+              <div class="text-xs muted-text truncate">Вспомни слово по первой букве и маске длины</div>
+            </div>
+            <span class="muted-text font-bold">→</span>
+          </button>
+
+          <!-- Прежние режимы -->
+          <button type="button" data-mode="lightning" class="mode-start-btn btn-press themed-card hover:opacity-95 rounded-2xl p-3.5 flex items-center gap-3.5 text-left shadow-2xs">
+            <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl shrink-0">⚡</div>
+            <div class="flex-1 min-w-0">
+              <div class="font-bold text-sm truncate">Молния перевода</div>
+              <div class="text-xs muted-text truncate">Выбери точный перевод из 4 вариантов на скорость</div>
+            </div>
+            <span class="muted-text font-bold">→</span>
+          </button>
+
+          <button type="button" data-mode="builder" class="mode-start-btn btn-press themed-card hover:opacity-95 rounded-2xl p-3.5 flex items-center gap-3.5 text-left shadow-2xs">
+            <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl shrink-0">🧩</div>
+            <div class="flex-1 min-w-0">
+              <div class="font-bold text-sm truncate">Сборка слова</div>
+              <div class="text-xs muted-text truncate">Собери сербское слово из перемешанных букв</div>
+            </div>
+            <span class="muted-text font-bold">→</span>
+          </button>
+
+          <button type="button" data-mode="blitz" class="mode-start-btn btn-press themed-card hover:opacity-95 rounded-2xl p-3.5 flex items-center gap-3.5 text-left shadow-2xs">
+            <div class="w-11 h-11 rounded-2xl bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center text-xl shrink-0">↔️</div>
+            <div class="flex-1 min-w-0">
+              <div class="font-bold text-sm truncate">Блиц-карточки: Верно / Неверно</div>
+              <div class="text-xs muted-text truncate">Свайпай влево или вправо либо жми кнопки</div>
+            </div>
+            <span class="muted-text font-bold">→</span>
+          </button>
+
+          <button type="button" data-mode="spelling" class="mode-start-btn btn-press themed-card hover:opacity-95 rounded-2xl p-3.5 flex items-center gap-3.5 text-left shadow-2xs">
+            <div class="w-11 h-11 rounded-2xl bg-teal-500/15 text-teal-700 dark:text-teal-400 flex items-center justify-center text-xl shrink-0">✍️</div>
+            <div class="flex-1 min-w-0">
+              <div class="font-bold text-sm truncate">Письмо / Диктант</div>
+              <div class="text-xs muted-text truncate">Ручной ввод с панелью сербских букв и разбором</div>
+            </div>
+            <span class="muted-text font-bold">→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Быстрое добавление слова -->
+      <section class="themed-card rounded-3xl p-4 shadow-sm">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-sm font-extrabold">Быстро записать слово</h3>
+          <span class="text-[11px] font-medium muted-text">Авто-транслит Ћир ↔ Lat</span>
+        </div>
+        <form id="quickAddForm" class="flex flex-col gap-2.5">
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" id="quickSrInput" required placeholder="По-сербски (напр. кафа)" class="w-full themed-soft rounded-2xl px-3.5 py-2.5 text-sm font-medium focus:outline-none" />
+            <input type="text" id="quickRuInput" required placeholder="Перевод (кофе)" class="w-full themed-soft rounded-2xl px-3.5 py-2.5 text-sm font-medium focus:outline-none" />
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span id="quickTranslitPreview" class="text-xs muted-text truncate pl-1">Второй алфавит появится сам</span>
+            <button type="submit" class="btn-press text-white text-xs font-bold px-4 py-2.5 rounded-2xl shrink-0" style="background-color: var(--accent-secondary);">
+              + В словарь
+            </button>
+          </div>
+        </form>
+      </section>
     </main>
 
-    <!-- BOTTOM NAV -->
-    <nav class="bottom-nav">
-      <button class="nav-btn active" data-tab="home">
-        <span class="nav-ico">🏠</span>
-        <span>Главная</span>
+    <!-- =========================================================
+         ЭКРАН 2: ИГРОВАЯ АРЕНА
+    ========================================================== -->
+    <section id="view-game" class="view-section px-4 pt-3 justify-between">
+      <div>
+        <div class="flex items-center justify-between gap-3 mb-2">
+          <button type="button" id="exitGameBtn" class="btn-press themed-card w-9 h-9 rounded-2xl flex items-center justify-center font-bold" aria-label="Выйти из игры">
+            ✕
+          </button>
+
+          <div class="flex-1 h-2.5 themed-soft rounded-full overflow-hidden">
+            <div id="roundProgressBar" class="h-full rounded-full transition-all duration-300" style="width: 10%; background-color: var(--accent-success);"></div>
+          </div>
+
+          <div class="flex items-center gap-1 bg-amber-500/15 text-amber-600 dark:text-amber-400 px-2.5 py-1 rounded-xl text-xs font-extrabold">
+            <span>⚡</span>
+            <span id="comboCounter">x1</span>
+          </div>
+        </div>
+
+        <div id="timerWrapper" class="w-full h-1.5 themed-soft rounded-full overflow-hidden mb-2 hidden">
+          <div id="timerBar" class="h-full transition-all duration-100 ease-linear" style="width: 100%; background-color: var(--accent-primary);"></div>
+        </div>
+      </div>
+
+      <div id="gameStage" class="flex-1 flex flex-col justify-center my-2"></div>
+
+      <div id="feedbackBanner" class="hidden rounded-3xl p-4 mb-2 border transition-all themed-card">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div id="feedbackTitle" class="font-extrabold text-base">Отлично!</div>
+            <div id="feedbackSub" class="text-xs mt-0.5 muted-text">Уровень слова повышен</div>
+          </div>
+          <button type="button" id="feedbackSpeakBtn" class="btn-press themed-soft w-10 h-10 rounded-2xl flex items-center justify-center text-lg shrink-0" aria-label="Озвучить">
+            🔊
+          </button>
+        </div>
+        <button type="button" id="nextQuestionBtn" class="btn-press mt-3 w-full py-3 rounded-2xl font-extrabold text-sm text-white shadow" style="background-color: var(--accent-secondary);">
+          Дальше →
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ЭКРАН 3: ИТОГИ ТРЕНИРОВКИ
+    ========================================================== -->
+    <section id="view-summary" class="view-section px-4 pt-6 justify-center items-center text-center">
+      <div class="themed-card rounded-3xl p-6 shadow-sm w-full">
+        <div class="w-16 h-16 rounded-3xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-3xl mx-auto mb-3 pop">
+          🏆
+        </div>
+        <h2 class="text-2xl font-extrabold">Раунд завершён!</h2>
+        <p class="text-sm muted-text mt-1">Отличная тренировка словарного запаса.</p>
+
+        <div id="sumStarsRow" class="hidden justify-center gap-1.5 text-2xl mt-3"></div>
+
+        <div class="grid grid-cols-3 gap-2.5 my-5">
+          <div class="themed-soft rounded-2xl p-3">
+            <div class="text-lg font-extrabold" id="sumReviewed">0</div>
+            <div class="text-[11px] font-medium muted-text">Пройдено</div>
+          </div>
+          <div class="themed-soft rounded-2xl p-3">
+            <div class="text-lg font-extrabold" style="color: var(--accent-success);" id="sumAccuracy">100%</div>
+            <div class="text-[11px] font-medium muted-text">Точность</div>
+          </div>
+          <div class="themed-soft rounded-2xl p-3">
+            <div class="text-lg font-extrabold text-amber-500" id="sumScore">+0</div>
+            <div class="text-[11px] font-medium muted-text">Очков</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2.5">
+          <button type="button" id="summaryMoreBtn" class="btn-press w-full py-3.5 rounded-2xl text-white font-extrabold text-sm shadow" style="background-color: var(--accent-primary);">
+            Ещё один раунд
+          </button>
+          <button type="button" id="summaryHomeBtn" class="btn-press w-full py-3 rounded-2xl themed-soft font-bold text-sm">
+            На главный экран
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ЭКРАН 4: МОЙ СЛОВАРЬ И НАСТРОЙКИ
+    ========================================================== -->
+    <section id="view-dict" class="view-section px-4 pt-4 gap-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-xl font-extrabold">Мой словарь</h2>
+          <p class="text-xs muted-text" id="dictSubtitle">Всего 0 слов</p>
+        </div>
+        <button type="button" id="openAddModalBtn" class="btn-press text-white text-xs font-extrabold px-4 py-2.5 rounded-2xl shadow-sm" style="background-color: var(--accent-primary);">
+          + Добавить
+        </button>
+      </div>
+
+      <div class="flex gap-2">
+        <div class="relative flex-1">
+          <input type="search" id="dictSearchInput" placeholder="Поиск по сербски или по-русски..." class="w-full themed-card rounded-2xl pl-9 pr-3 py-2.5 text-sm focus:outline-none" />
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 muted-text text-sm">🔍</span>
+        </div>
+        <button type="button" id="filterHardBtn" class="btn-press themed-card px-3.5 rounded-2xl text-sm font-bold" title="Только сложные">
+          🔥
+        </button>
+      </div>
+
+      <div id="categoryChips" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+      <div id="dictList" class="flex flex-col gap-2.5"></div>
+
+      <!-- Настройки темы, цели и резервная копия -->
+      <div class="themed-card rounded-3xl p-4 mt-2">
+        <h3 class="text-sm font-extrabold mb-3">Тема, цель и резервная копия</h3>
+
+        <div class="mb-3 pb-3 border-b border-[var(--border-soft)]">
+          <div class="text-xs font-bold mb-2">Оформление приложения</div>
+          <div class="grid grid-cols-3 gap-2 text-xs font-bold">
+            <button type="button" data-set-theme="light" class="theme-choice-btn btn-press themed-soft py-2 rounded-xl">☀️ Светлая</button>
+            <button type="button" data-set-theme="dark" class="theme-choice-btn btn-press themed-soft py-2 rounded-xl">🌙 Тёмная</button>
+            <button type="button" data-set-theme="pink" class="theme-choice-btn btn-press themed-soft py-2 rounded-xl">🌸 Розовая</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between mb-3 pb-3 border-b border-[var(--border-soft)]">
+          <div>
+            <div class="text-xs font-bold">Дневная цель</div>
+            <div class="text-[11px] muted-text">Слов в день для серии 🔥</div>
+          </div>
+          <select id="dailyGoalSelect" class="themed-soft rounded-xl px-3 py-1.5 text-xs font-extrabold focus:outline-none">
+            <option value="5">5 слов</option>
+            <option value="10" selected>10 слов</option>
+            <option value="15">15 слов</option>
+            <option value="25">25 слов</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-xs font-bold">
+          <button type="button" id="exportJsonBtn" class="btn-press themed-soft py-2.5 px-2 rounded-2xl text-center">
+            📤 Экспорт
+          </button>
+          <label class="btn-press themed-soft py-2.5 px-2 rounded-2xl text-center cursor-pointer">
+            📥 Импорт
+            <input type="file" id="importJsonInput" accept=".json" class="hidden" />
+          </label>
+          <button type="button" id="resetDefaultBtn" class="btn-press bg-rose-500/15 text-rose-600 dark:text-rose-400 py-2.5 px-2 rounded-2xl text-center">
+            ↺ Сброс
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Модальное окно добавления / редактирования слова -->
+    <div id="wordModal" class="fixed inset-0 z-40 bg-black/55 backdrop-blur-xs hidden items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="themed-card w-full max-w-[480px] rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl">
+        <div class="flex items-center justify-between mb-4">
+          <h3 id="modalTitle" class="text-lg font-extrabold">Новое слово</h3>
+          <button type="button" id="closeModalBtn" class="w-8 h-8 rounded-full themed-soft font-bold flex items-center justify-center">✕</button>
+        </div>
+
+        <form id="wordForm" class="flex flex-col gap-3">
+          <input type="hidden" id="editWordId" />
+
+          <div>
+            <label class="block text-xs font-bold muted-text mb-1">Слово или фраза на сербском *</label>
+            <input type="text" id="formSrInput" required placeholder="Например: полако или polako" class="w-full themed-soft rounded-2xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none" />
+            <div class="text-[11px] muted-text mt-1 flex justify-between">
+              <span>Транслитерация:</span>
+              <span id="modalTranslitPreview" class="font-bold" style="color: var(--accent-secondary);">—</span>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold muted-text mb-1">Перевод на русский *</label>
+            <input type="text" id="formRuInput" required placeholder="Например: не спеша, полегче" class="w-full themed-soft rounded-2xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-bold muted-text mb-1">Категория</label>
+              <select id="formCategoryInput" class="w-full themed-soft rounded-2xl px-3 py-2.5 text-sm font-medium focus:outline-none">
+                <option value="Общее">Общее</option>
+                <option value="Быт">Быт</option>
+                <option value="Еда и кафе">Еда и кафе</option>
+                <option value="Глаголы">Глаголы</option>
+                <option value="Разговорное">Разговорное</option>
+                <option value="Сленг">Сленг</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <label class="w-full flex items-center justify-center gap-2 bg-amber-500/15 border border-amber-500/30 rounded-2xl py-2.5 px-3 cursor-pointer text-xs font-bold text-amber-700 dark:text-amber-300">
+                <input type="checkbox" id="formHardInput" class="rounded w-4 h-4" />
+                <span>Сложное 🔥</span>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold muted-text mb-1">Пример или заметка</label>
+            <input type="text" id="formNoteInput" placeholder="Напр.: Само полако, нема журбе!" class="w-full themed-soft rounded-2xl px-3.5 py-2.5 text-sm focus:outline-none" />
+          </div>
+
+          <button type="submit" class="btn-press mt-2 w-full py-3.5 rounded-2xl text-white font-extrabold text-sm shadow-md" style="background-color: var(--accent-primary);">
+            Сохранить в словарь
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Нижняя навигация -->
+    <nav id="bottomNav" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] themed-card border-x-0 border-b-0 px-6 py-2 flex justify-around items-center z-30 backdrop-blur-md">
+      <button type="button" data-nav="home" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-4 rounded-2xl font-bold" style="color: var(--accent-primary);">
+        <span class="text-xl leading-none">⚔️</span>
+        <span class="text-[11px]">Игры</span>
       </button>
-      <button class="nav-btn" data-tab="dict">
-        <span class="nav-ico">📖</span>
-        <span>Словарь</span>
-      </button>
-      <button class="nav-btn" data-tab="raid">
-        <span class="nav-ico">🎯</span>
-        <span>Тренировка</span>
-      </button>
-      <button class="nav-btn" data-tab="settings">
-        <span class="nav-ico">⚙️</span>
-        <span>Настройки</span>
+      <button type="button" data-nav="dict" class="nav-btn flex flex-col items-center gap-0.5 py-1 px-4 rounded-2xl muted-text font-semibold">
+        <span class="text-xl leading-none">📖</span>
+        <span class="text-[11px]">Словарь</span>
       </button>
     </nav>
   </div>
 
-  <!-- Widget Help Modal -->
-  <div class="modal-backdrop" id="widgetModal">
-    <div class="modal-sheet">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <div style="font-weight:800; font-size:16px;">📌 Мини-виджет «Слово дня»</div>
-        <button class="icon-btn" id="closeModalBtn">✕</button>
-      </div>
-      <p style="font-size:13px; color:var(--muted); line-height:1.45; margin:0 0 12px;">
-        Специальный компактный экран показывает только карточку со словом дня, озвучку и кнопку смены слова — идеально для закрепления на рабочем столе телефона.
-      </p>
-      <div class="row-2">
-        <button class="btn btn-primary" id="modalLaunchWidget">Открыть виджет</button>
-        <button class="btn btn-secondary" id="modalCopyLink">Скопировать ссылку</button>
-      </div>
-    </div>
-  </div>
-
   <script>
-    // ---------- OFFLINE SERVICE WORKER REGISTRATION ----------
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
-    }
-
-    let deferredPrompt = null;
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      const btn = document.getElementById('installAppBtn');
-      if (btn) btn.style.display = 'inline-flex';
-    });
-
-    document.getElementById('installAppBtn').addEventListener('click', async () => {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
-      deferredPrompt = null;
-      document.getElementById('installAppBtn').style.display = 'none';
-    });
-
-    // ---------- TRANSLITERATION (SERBIAN LAT <-> CYR) ----------
-    const DIGRAPHS_L2C = [
-      ['DŽ', 'Џ'], ['Dž', 'Џ'], ['dž', 'џ'],
-      ['LJ', 'Љ'], ['Lj', 'Љ'], ['lj', 'љ'],
-      ['NJ', 'Њ'], ['Nj', 'Њ'], ['nj', 'њ']
-    ];
-    const MAP_L2C = {
-      'A':'А','B':'Б','V':'В','G':'Г','D':'Д','Đ':'Ђ','E':'Е','Ž':'Ж','Z':'З','I':'И',
-      'J':'Ј','K':'К','L':'Л','M':'М','N':'Н','O':'О','P':'П','R':'Р','S':'С','T':'Т',
-      'Ć':'Ћ','U':'У','F':'Ф','H':'Х','C':'Ц','Č':'Ч','Š':'Ш',
-      'a':'а','b':'б','v':'в','g':'г','d':'д','đ':'ђ','e':'е','ž':'ж','z':'з','i':'и',
-      'j':'ј','k':'к','l':'л','m':'м','n':'н','o':'о','p':'п','r':'р','s':'с','t':'т',
-      'ć':'ћ','u':'у','f':'ф','h':'х','c':'ц','č':'ч','š':'ш'
-    };
-    const MAP_C2L = {
-      'А':'A','Б':'B','В':'V','Г':'G','Д':'D','Ђ':'Đ','Е':'E','Ж':'Ž','З':'Z','И':'I',
-      'Ј':'J','К':'K','Л':'L','Љ':'Lj','М':'M','Н':'N','Њ':'Nj','О':'O','П':'P','Р':'R',
-      'С':'S','Т':'T','Ћ':'Ć','У':'U','Ф':'F','Х':'H','Ц':'C','Ч':'Č','Џ':'Dž','Ш':'Š',
-      'а':'a','б':'b','в':'v','г':'g','д':'d','ђ':'đ','е':'e','ж':'ž','з':'z','и':'i',
-      'ј':'j','к':'k','л':'l','љ':'lj','м':'m','н':'n','њ':'nj','о':'o','п':'p','р':'r',
-      'с':'s','т':'t','ћ':'ć','у':'u','ф':'f','х':'h','ц':'c','ч':'č','џ':'dž','ш':'š'
+    /**
+     * ============================================================================
+     * 1. СЕРБСКАЯ ТРАНСЛИТЕРАЦИЯ (КИРИЛЛИЦА <-> ЛАТИНИЦА)
+     * Поддержка диграфов љ/lj, њ/nj, џ/dž и диакритики ћ/ć, ч/č, ђ/đ, ш/š, ж/ž
+     * ============================================================================
+     */
+    const CYR_TO_LAT_MAP = {
+      'Љ': 'Lj', 'љ': 'lj',
+      'Њ': 'Nj', 'њ': 'nj',
+      'Џ': 'Dž', 'џ': 'dž',
+      'А': 'A', 'а': 'a',
+      'Б': 'B', 'б': 'b',
+      'В': 'V', 'в': 'v',
+      'Г': 'G', 'г': 'g',
+      'Д': 'D', 'д': 'd',
+      'Ђ': 'Đ', 'ђ': 'đ',
+      'Е': 'E', 'е': 'e',
+      'Ж': 'Ž', 'ж': 'ž',
+      'З': 'Z', 'з': 'z',
+      'И': 'I', 'и': 'i',
+      'Ј': 'J', 'ј': 'j',
+      'К': 'K', 'к': 'k',
+      'Л': 'L', 'л': 'l',
+      'М': 'M', 'м': 'm',
+      'Н': 'N', 'н': 'n',
+      'О': 'O', 'о': 'o',
+      'П': 'P', 'п': 'p',
+      'Р': 'R', 'р': 'r',
+      'С': 'S', 'с': 's',
+      'Т': 'T', 'т': 't',
+      'Ћ': 'Ć', 'ћ': 'ć',
+      'У': 'U', 'у': 'u',
+      'Ф': 'F', 'ф': 'f',
+      'Х': 'H', 'х': 'h',
+      'Ц': 'C', 'ц': 'c',
+      'Ч': 'Č', 'ч': 'č',
+      'Ш': 'Š', 'ш': 'š'
     };
 
-    function isCyrillic(str) {
-      return /[А-Яа-яЂђЈјЉљЊњЋћЏџ]/.test(str);
-    }
-
-    function toCyrillic(str) {
-      let res = str;
-      for (const [l, c] of DIGRAPHS_L2C) {
-        res = res.split(l).join(c);
+    function toSerbianLatin(text) {
+      if (!text) return '';
+      let res = '';
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+        if ((ch === 'Љ' || ch === 'Њ' || ch === 'Џ') && next && next === next.toUpperCase() && next !== next.toLowerCase()) {
+          res += CYR_TO_LAT_MAP[ch].toUpperCase();
+        } else {
+          res += CYR_TO_LAT_MAP[ch] !== undefined ? CYR_TO_LAT_MAP[ch] : ch;
+        }
       }
-      return res.split('').map(ch => MAP_L2C[ch] || ch).join('');
+      return res;
     }
 
-    function toLatin(str) {
-      return str.split('').map(ch => MAP_C2L[ch] || ch).join('');
+    function toSerbianCyrillic(text) {
+      if (!text) return '';
+      const digraphs = [
+        ['DŽ', 'Џ'], ['Dž', 'Џ'], ['dž', 'џ'],
+        ['LJ', 'Љ'], ['Lj', 'Љ'], ['lj', 'љ'],
+        ['NJ', 'Њ'], ['Nj', 'Њ'], ['nj', 'њ']
+      ];
+      let res = text;
+      for (const [lat, cyr] of digraphs) {
+        res = res.split(lat).join(cyr);
+      }
+
+      const singleMap = {
+        'A': 'А', 'a': 'а', 'B': 'Б', 'b': 'б', 'V': 'В', 'v': 'в',
+        'G': 'Г', 'g': 'г', 'D': 'Д', 'd': 'д', 'Đ': 'Ђ', 'đ': 'ђ',
+        'E': 'Е', 'e': 'е', 'Ž': 'Ж', 'ž': 'ж', 'Z': 'З', 'z': 'з',
+        'I': 'И', 'i': 'и', 'J': 'Ј', 'j': 'ј', 'K': 'К', 'k': 'к',
+        'L': 'Л', 'l': 'л', 'M': 'М', 'm': 'м', 'N': 'Н', 'n': 'н',
+        'O': 'О', 'o': 'о', 'P': 'П', 'p': 'п', 'R': 'Р', 'r': 'р',
+        'S': 'С', 's': 'с', 'T': 'Т', 't': 'т', 'Ć': 'Ћ', 'ć': 'ћ',
+        'U': 'У', 'u': 'у', 'F': 'Ф', 'f': 'ф', 'H': 'Х', 'h': 'х',
+        'C': 'Ц', 'c': 'ц', 'Č': 'Ч', 'č': 'ч', 'Š': 'Ш', 'š': 'ш'
+      };
+
+      let out = '';
+      for (const ch of res) {
+        out += singleMap[ch] !== undefined ? singleMap[ch] : ch;
+      }
+      return out;
     }
 
-    function normalizePair(rawSr) {
-      const clean = rawSr.trim();
+    function isCyrillic(text) {
+      return /[а-яА-ЯђјљњћџЂЈЉЊЋЏ]/.test(text);
+    }
+
+    function normalizeSerbianPair(rawText) {
+      const clean = rawText.trim();
       if (isCyrillic(clean)) {
-        return { cyr: clean, lat: toLatin(clean) };
+        return { cyr: clean, lat: toSerbianLatin(clean) };
       }
-      return { lat: clean, cyr: toCyrillic(clean) };
+      return { cyr: toSerbianCyrillic(clean), lat: clean };
     }
 
-    // ---------- DEFAULT STARTER DICTIONARY ----------
-    const STARTER_WORDS = [
-      { id: 'w1', lat: 'hvala', cyr: 'хвала', ru: 'спасибо', tag: 'База', lvl: 1, nextDue: 0, hard: false },
-      { id: 'w2', lat: 'molim', cyr: 'молим', ru: 'пожалуйста / прошу', tag: 'База', lvl: 1, nextDue: 0, hard: false },
-      { id: 'w3', lat: 'izvini', cyr: 'извини', ru: 'извини', tag: 'База', lvl: 0, nextDue: 0, hard: false },
-      { id: 'w4', lat: 'dobro jutro', cyr: 'добро јутро', ru: 'доброе утро', tag: 'Приветствия', lvl: 2, nextDue: 0, hard: false },
-      { id: 'w5', lat: 'prijatno', cyr: 'пријатно', ru: 'приятного аппетита', tag: 'Еда', lvl: 0, nextDue: 0, hard: false },
-      { id: 'w6', lat: 'račun', cyr: 'рачун', ru: 'счёт (в кафе)', tag: 'Еда', lvl: 0, nextDue: 0, hard: true },
-      { id: 'w7', lat: 'kafa', cyr: 'кафа', ru: 'кофе', tag: 'Еда', lvl: 3, nextDue: 0, hard: false },
-      { id: 'w8', lat: 'voda', cyr: 'вода', ru: 'вода', tag: 'Еда', lvl: 3, nextDue: 0, hard: false },
-      { id: 'w9', lat: 'razumem', cyr: 'разумем', ru: 'понимаю', tag: 'Глаголы', lvl: 1, nextDue: 0, hard: false },
-      { id: 'w10', lat: 'sutra', cyr: 'сутра', ru: 'завтра', tag: 'Время', lvl: 0, nextDue: 0, hard: false },
-      { id: 'w11', lat: 'juče', cyr: 'јуче', ru: 'вчера', tag: 'Время', lvl: 0, nextDue: 0, hard: true },
-      { id: 'w12', lat: 'kuća', cyr: 'кућа', ru: 'дом', tag: 'Город', lvl: 1, nextDue: 0, hard: false }
+    function formatSerbianWord(word, forceScript = null) {
+      const mode = forceScript || state.scriptMode;
+      const cyr = word.srCyr || toSerbianCyrillic(word.srLat);
+      const lat = word.srLat || toSerbianLatin(word.srCyr);
+      if (mode === 'cyr') return cyr;
+      if (mode === 'lat') return lat;
+      return Math.random() < 0.5 ? cyr : lat;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /**
+     * ============================================================================
+     * 2. ЗВУК И ОЗВУЧКА (WEB AUDIO + SPEECH SYNTHESIS)
+     * ============================================================================
+     */
+    let audioCtx = null;
+
+    function playTone(type) {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        } else if (type === 'success') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+          osc.start(now);
+          osc.stop(now + 0.32);
+        } else if (type === 'error') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(210, now);
+          osc.frequency.linearRampToValueAtTime(150, now + 0.22);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        } else if (type === 'finish') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.setValueAtTime(554.37, now + 0.1);
+          osc.frequency.setValueAtTime(659.25, now + 0.2);
+          osc.frequency.setValueAtTime(880, now + 0.3);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+          osc.start(now);
+          osc.stop(now + 0.55);
+        }
+      } catch (e) {}
+    }
+
+    function speakSerbian(text) {
+      if (!('speechSynthesis' in window) || !text) return;
+      try {
+        window.speechSynthesis.cancel();
+        const latinText = toSerbianLatin(text);
+        const utter = new SpeechSynthesisUtterance(latinText);
+        const voices = window.speechSynthesis.getVoices();
+        const srVoice = voices.find(v => v.lang.toLowerCase().startsWith('sr'))
+          || voices.find(v => v.lang.toLowerCase().startsWith('hr'))
+          || voices.find(v => v.lang.toLowerCase().startsWith('bs'));
+        if (srVoice) {
+          utter.voice = srVoice;
+          utter.lang = srVoice.lang;
+        } else {
+          utter.lang = 'sr-RS';
+        }
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    /**
+     * ============================================================================
+     * 3. СОСТОЯНИЕ, ТЕМЫ, СЛОВО ДНЯ И SRS
+     * ============================================================================
+     */
+    const STORAGE_KEY = 'rechnik_sr_app_v2';
+    const isWidgetUrlParam = new URLSearchParams(window.location.search).get('widget') === '1';
+
+    const SRS_LEVELS = [
+      { level: 0, label: 'Новый', badgeClass: 'bg-stone-500/15 text-stone-600 dark:text-stone-300', days: 0 },
+      { level: 1, label: 'Учу', badgeClass: 'bg-sky-500/15 text-sky-700 dark:text-sky-300', days: 1 },
+      { level: 2, label: 'Знакомо', badgeClass: 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300', days: 3 },
+      { level: 3, label: 'Уверенно', badgeClass: 'bg-amber-500/15 text-amber-700 dark:text-amber-300', days: 7 },
+      { level: 4, label: 'Почти в крови', badgeClass: 'bg-teal-500/15 text-teal-700 dark:text-teal-300', days: 14 },
+      { level: 5, label: 'В крови', badgeClass: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300', days: 30 }
     ];
 
-    const SRS_INTERVALS_DAYS = [0, 1, 3, 7, 14, 30];
+    const DEFAULT_WORDS_RAW = [
+      { sr: 'хвала', ru: 'спасибо', category: 'Разговорное', note: 'Хвала пуно! — Большое спасибо!' },
+      { sr: 'молим', ru: 'пожалуйста / прошу', category: 'Разговорное', note: 'Молим вас — Пожалуйста (вежливо)' },
+      { sr: 'кафа', ru: 'кофе', category: 'Еда и кафе', note: 'Домаћа кафа — кофе по-домашнему' },
+      { sr: 'полако', ru: 'не спеша / полегче', category: 'Разговорное', note: 'Само полако, нема журбе!' },
+      { sr: 'разумем', ru: 'понимаю', category: 'Глаголы', note: 'Не разумем — Не понимаю' },
+      { sr: 'сутра', ru: 'завтра', category: 'Общее', note: 'Видимо се сутра — Увидимся завтра' },
+      { sr: 'јуче', ru: 'вчера', category: 'Общее', note: 'Јуче је било лепо време' },
+      { sr: 'вода', ru: 'вода', category: 'Еда и кафе', note: 'Кисела вода — газированная вода' },
+      { sr: 'хлеб', ru: 'хлеб', category: 'Еда и кафе', note: 'Свеж хлеб из пекаре' },
+      { sr: 'пријатељ', ru: 'друг', category: 'Общее', note: 'Добар пријатељ — хороший друг' },
+      { sr: 'радити', ru: 'работать / делать', category: 'Глаголы', note: 'Шта радиш? — Как дела / Что делаешь?' },
+      { sr: 'ићи', ru: 'идти / ехать', category: 'Глаголы', note: 'Идемо! — Пойдём / Поехали!' },
+      { sr: 'лепо', ru: 'красиво / хорошо', category: 'Общее', note: 'Баш је лепо овде — Здесь очень красиво' },
+      { sr: 'добро', ru: 'хорошо / ладно', category: 'Разговорное', note: 'Добро јутро — Доброе утро' },
+      { sr: 'кућа', ru: 'дом', category: 'Быт', note: 'Идем кући — Иду домой' },
+      { sr: 'рачун', ru: 'счёт (в кафе / за услуги)', category: 'Еда и кафе', note: 'Рачун, молим — Счёт, пожалуйста' },
+      { sr: 'пијаца', ru: 'рынок / базар', category: 'Быт', note: 'Зелена пијаца — овощной рынок' },
+      { sr: 'опуштено', ru: 'расслабленно / без проблем', category: 'Сленг', note: 'Ма само опуштено!' }
+    ];
 
-    // ---------- STATE ----------
-    const STORAGE_KEY = 'recnik_pwa_v2';
-    let state = loadState();
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function addDaysToNow(days) {
+      return Date.now() + days * 24 * 60 * 60 * 1000;
+    }
+
+    function createWordObject({ sr, ru, category = 'Общее', note = '', isHard = false, level = 0, nextReview = 0 }) {
+      const pair = normalizeSerbianPair(sr);
+      return {
+        id: 'w_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36),
+        srCyr: pair.cyr,
+        srLat: pair.lat,
+        ru: ru.trim(),
+        category,
+        note: note.trim(),
+        isHard: Boolean(isHard),
+        level: Math.min(5, Math.max(0, level)),
+        nextReview: nextReview || Date.now()
+      };
+    }
+
+    let state = {
+      words: [],
+      theme: 'light', // 'light' | 'dark' | 'pink'
+      scriptMode: 'cyr', // 'lat' | 'cyr' | 'mix'
+      dailyGoal: 10,
+      todayDate: getTodayStr(),
+      todayReviewed: 0,
+      streak: 1,
+      lastCompletedDate: null,
+      wodId: null,
+      wodDate: getTodayStr()
+    };
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Не удалось сохранить в память браузера', '⚠️');
+      }
+    }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          return {
-            words: Array.isArray(parsed.words) && parsed.words.length ? parsed.words : STARTER_WORDS,
-            script: parsed.script || 'lat',
-            theme: parsed.theme || 'dark',
-            streak: parsed.streak || 0,
-            lastRaidDate: parsed.lastRaidDate || '',
-            wotdOffset: parsed.wotdOffset || 0
-          };
+          state = { ...state, ...parsed };
+        } else {
+          state.words = DEFAULT_WORDS_RAW.map(item => createWordObject(item));
+          saveState();
         }
-      } catch (e) {}
-      return {
-        words: STARTER_WORDS,
-        script: 'lat',
-        theme: 'dark',
-        streak: 0,
-        lastRaidDate: '',
-        wotdOffset: 0
-      };
-    }
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2100);
-    }
-
-    // ---------- THEME MANAGEMENT ----------
-    const THEME_META_COLORS = {
-      dark: '#0f1117',
-      light: '#f4f6fb',
-      pink: '#fff2f7'
-    };
-
-    function applyTheme(theme) {
-      if (!THEME_META_COLORS[theme]) theme = 'dark';
-      state.theme = theme;
-      document.documentElement.setAttribute('data-theme', theme);
-      const meta = document.getElementById('metaThemeColor');
-      if (meta) meta.setAttribute('content', THEME_META_COLORS[theme]);
-      document.querySelectorAll('.theme-card').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.theme === theme);
-      });
-      saveState();
-    }
-
-    document.getElementById('quickThemeBtn').addEventListener('click', () => {
-      const order = ['dark', 'light', 'pink'];
-      const next = order[(order.indexOf(state.theme) + 1) % order.length];
-      applyTheme(next);
-      const names = { dark: 'Тёмная тема', light: 'Светлая тема', pink: 'Розовая тема' };
-      showToast(names[next]);
-    });
-
-    document.getElementById('themeGrid').addEventListener('click', (e) => {
-      const card = e.target.closest('.theme-card');
-      if (!card) return;
-      applyTheme(card.dataset.theme);
-    });
-
-    // ---------- SCRIPT DISPLAY HELPERS ----------
-    function formatSr(word, forceScript) {
-      const mode = forceScript || state.script;
-      if (mode === 'cyr') return word.cyr;
-      if (mode === 'mix') return `${word.lat} / ${word.cyr}`;
-      return word.lat;
-    }
-
-    function activeTargetScript(word) {
-      if (state.script === 'cyr') return 'cyr';
-      if (state.script === 'lat') return 'lat';
-      return (word.id.charCodeAt(word.id.length - 1) % 2 === 0) ? 'lat' : 'cyr';
-    }
-
-    document.getElementById('scriptSwitch').addEventListener('click', (e) => {
-      const btn = e.target.closest('button[data-script]');
-      if (!btn) return;
-      state.script = btn.dataset.script;
-      saveState();
-      updateScriptUI();
-      renderAll();
-    });
-
-    function updateScriptUI() {
-      document.querySelectorAll('#scriptSwitch button').forEach(b => {
-        b.classList.toggle('active', b.dataset.script === state.script);
-      });
-    }
-
-    // ---------- SPEECH (OFFLINE TTS IF AVAILABLE) ----------
-    function speakSr(text) {
-      if (!('speechSynthesis' in window)) {
-        showToast('Озвучка не поддерживается браузером');
-        return;
+      } catch (e) {
+        state.words = DEFAULT_WORDS_RAW.map(item => createWordObject(item));
       }
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      const voices = window.speechSynthesis.getVoices();
-      const srVoice = voices.find(v => /sr|hr|bs/i.test(v.lang));
-      if (srVoice) u.voice = srVoice;
-      u.lang = srVoice ? srVoice.lang : 'sr-RS';
-      u.rate = 0.92;
-      window.speechSynthesis.speak(u);
+
+      const today = getTodayStr();
+      if (state.todayDate !== today) {
+        if (state.lastCompletedDate) {
+          const last = new Date(state.lastCompletedDate + 'T00:00:00');
+          const curr = new Date(today + 'T00:00:00');
+          const diffDays = Math.round((curr - last) / (1000 * 60 * 60 * 24));
+          if (diffDays > 1) state.streak = 0;
+        }
+        state.todayDate = today;
+        state.todayReviewed = 0;
+        saveState();
+      }
+
+      ensureWordOfDay(false);
     }
 
-    // ---------- WORD OF THE DAY WIDGET ----------
-    function getWordOfTheDay() {
+    function ensureWordOfDay(forceNext = false) {
       if (!state.words.length) return null;
-      const daySeed = Math.floor(Date.now() / 86400000);
-      const idx = Math.abs(daySeed + (state.wotdOffset || 0)) % state.words.length;
-      return state.words[idx];
-    }
+      const today = getTodayStr();
+      let current = state.words.find(w => w.id === state.wodId);
 
-    function renderWotd() {
-      const w = getWordOfTheDay();
-      if (!w) return;
-      document.getElementById('wotdSr').textContent = state.script === 'cyr' ? w.cyr : w.lat;
-      document.getElementById('wotdAlt').textContent = state.script === 'cyr' ? w.lat : w.cyr;
-      document.getElementById('wotdRu').textContent = w.ru;
-      document.getElementById('wotdTag').textContent = w.tag || 'словарь';
-    }
-
-    document.getElementById('wotdSpeakBtn').addEventListener('click', () => {
-      const w = getWordOfTheDay();
-      if (w) speakSr(w.lat);
-    });
-
-    document.getElementById('wotdNextBtn').addEventListener('click', () => {
-      state.wotdOffset = (state.wotdOffset || 0) + 1;
-      saveState();
-      renderWotd();
-    });
-
-    document.getElementById('wotdPinBtn').addEventListener('click', () => {
-      document.getElementById('widgetModal').classList.add('open');
-    });
-
-    document.getElementById('closeModalBtn').addEventListener('click', () => {
-      document.getElementById('widgetModal').classList.remove('open');
-    });
-
-    function getWidgetUrl() {
-      const url = new URL(window.location.href);
-      url.searchParams.set('widget', '1');
-      return url.toString();
-    }
-
-    document.getElementById('modalLaunchWidget').addEventListener('click', () => {
-      window.location.href = getWidgetUrl();
-    });
-    document.getElementById('openMiniWidgetBtn').addEventListener('click', () => {
-      window.location.href = getWidgetUrl();
-    });
-
-    function copyWidgetLink() {
-      const link = getWidgetUrl();
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(link).then(() => showToast('Ссылка виджета скопирована!'));
-      } else {
-        showToast(link);
+      if (!current || state.wodDate !== today || forceNext) {
+        if (forceNext && state.words.length > 1) {
+          const others = state.words.filter(w => w.id !== state.wodId);
+          current = others[Math.floor(Math.random() * others.length)];
+        } else {
+          // Детерминированный выбор на день по дате
+          let hash = 0;
+          for (let i = 0; i < today.length; i++) {
+            hash = (hash * 31 + today.charCodeAt(i)) >>> 0;
+          }
+          current = state.words[hash % state.words.length];
+        }
+        state.wodId = current.id;
+        state.wodDate = today;
+        saveState();
       }
-    }
-    document.getElementById('modalCopyLink').addEventListener('click', copyWidgetLink);
-    document.getElementById('copyWidgetUrlBtn').addEventListener('click', copyWidgetLink);
-
-    // Check if opened in ?widget=1 mode
-    if (new URLSearchParams(window.location.search).get('widget') === '1') {
-      document.body.classList.add('widget-only');
-      const pinBtn = document.getElementById('wotdPinBtn');
-      pinBtn.textContent = '↗ В игру';
-      pinBtn.onclick = () => {
-        const u = new URL(window.location.href);
-        u.searchParams.delete('widget');
-        window.location.href = u.toString();
-      };
+      return current;
     }
 
-    // ---------- NAVIGATION ----------
-    function switchTab(tab) {
-      if (tab === 'raid') {
-        startSession('mixed');
-        return;
-      }
-      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      document.getElementById('screen-' + tab).classList.add('active');
-      document.querySelectorAll('.nav-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.tab === tab);
+    function applyTheme(themeName) {
+      const valid = ['light', 'dark', 'pink'].includes(themeName) ? themeName : 'light';
+      state.theme = valid;
+      document.documentElement.setAttribute('data-theme', valid);
+
+      const metaMap = { light: '#f7f4ef', dark: '#121722', pink: '#fff5f9' };
+      const iconMap = { light: '☀️', dark: '🌙', pink: '🌸' };
+      const labelMap = { light: 'Светлая', dark: 'Тёмная', pink: 'Розовая' };
+
+      const metaEl = document.getElementById('metaThemeColor');
+      if (metaEl) metaEl.setAttribute('content', metaMap[valid]);
+      document.getElementById('themeIcon').textContent = iconMap[valid];
+      document.getElementById('themeShortLabel').textContent = labelMap[valid];
+
+      document.querySelectorAll('.theme-choice-btn').forEach(btn => {
+        const active = btn.dataset.setTheme === valid;
+        btn.style.outline = active ? '2px solid var(--accent-primary)' : 'none';
+        btn.style.fontWeight = active ? '900' : '700';
       });
-      renderAll();
+
+      saveState();
     }
 
-    document.querySelector('.bottom-nav').addEventListener('click', (e) => {
-      const btn = e.target.closest('.nav-btn');
-      if (btn) switchTab(btn.dataset.tab);
-    });
+    function updateWordSRS(wordId, isCorrect, markHardOnFail = false) {
+      const word = state.words.find(w => w.id === wordId);
+      if (!word) return null;
 
-    // ---------- HOME & STATS ----------
-    function getDueWords() {
+      if (isCorrect) {
+        word.level = Math.min(5, word.level + 1);
+        const intervalDays = SRS_LEVELS[word.level].days;
+        const adjustedDays = word.isHard ? Math.max(0.5, intervalDays * 0.5) : intervalDays;
+        word.nextReview = addDaysToNow(adjustedDays);
+      } else {
+        word.level = Math.max(0, word.level - 1);
+        if (markHardOnFail) word.isHard = true;
+        word.nextReview = Date.now() + 10 * 60 * 1000;
+      }
+
+      state.todayReviewed += 1;
+      const today = getTodayStr();
+      if (state.todayReviewed >= state.dailyGoal && state.lastCompletedDate !== today) {
+        state.streak = (state.streak || 0) + 1;
+        state.lastCompletedDate = today;
+      }
+
+      saveState();
+      return word;
+    }
+
+    /**
+     * ============================================================================
+     * 4. UI-УТИЛИТЫ И НАВИГАЦИЯ
+     * ============================================================================
+     */
+    let toastTimer = null;
+    function showToast(message, icon = '✨') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = message;
+      document.getElementById('toastIcon').textContent = icon;
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-2');
+      }, 2200);
+    }
+
+    function switchView(viewName) {
+      clearGameTimer();
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.add('active');
+
+      const bottomNav = document.getElementById('bottomNav');
+      bottomNav.classList.toggle('hidden', viewName === 'game');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isTarget = btn.dataset.nav === viewName;
+        btn.style.color = isTarget ? 'var(--accent-primary)' : 'var(--ink-muted)';
+        btn.classList.toggle('font-bold', isTarget);
+        btn.classList.toggle('font-semibold', !isTarget);
+      });
+
+      if (viewName === 'home') renderHome();
+      if (viewName === 'dict') renderDictionary();
+    }
+
+    function updateScriptButtonsUI() {
+      document.querySelectorAll('.script-btn').forEach(btn => {
+        const active = btn.dataset.script === state.scriptMode;
+        btn.style.backgroundColor = active ? 'var(--card-surface)' : 'transparent';
+        btn.style.color = active ? 'var(--ink-main)' : 'var(--ink-muted)';
+      });
+    }
+
+    function renderWordOfDay() {
+      const w = ensureWordOfDay(false);
+      if (!w) return;
+      const cyr = w.srCyr || toSerbianCyrillic(w.srLat);
+      const lat = w.srLat || toSerbianLatin(w.srCyr);
+
+      if (state.scriptMode === 'lat') {
+        document.getElementById('wodSrMain').textContent = lat;
+        document.getElementById('wodSrAlt').textContent = `Ћир: ${cyr}`;
+      } else {
+        document.getElementById('wodSrMain').textContent = cyr;
+        document.getElementById('wodSrAlt').textContent = `Lat: ${lat}`;
+      }
+      document.getElementById('wodRu').textContent = w.ru;
+      document.getElementById('wodCategory').textContent = w.category || 'Общее';
+      document.getElementById('wodNote').textContent = w.note ? `«${w.note}»` : '';
+    }
+
+    function getDueWords(hardOnly = false) {
       const now = Date.now();
-      const due = state.words.filter(w => !w.nextDue || w.nextDue <= now);
-      due.sort((a, b) => (b.hard ? 1 : 0) - (a.hard ? 1 : 0) || (a.lvl - b.lvl));
+      let pool = state.words;
+      if (hardOnly) {
+        const hardPool = pool.filter(w => w.isHard);
+        if (hardPool.length > 0) pool = hardPool;
+      }
+      const due = pool.filter(w => w.nextReview <= now);
+      due.sort((a, b) => (b.isHard - a.isHard) || (a.nextReview - b.nextReview));
       return due;
     }
 
     function renderHome() {
-      renderWotd();
-      const due = getDueWords();
-      const mastered = state.words.filter(w => w.lvl >= 3).length;
-      document.getElementById('statDue').textContent = due.length;
-      document.getElementById('statStreak').textContent = state.streak + '🔥';
-      document.getElementById('statMastered').textContent = mastered;
-      const count = Math.min(10, due.length || state.words.length);
-      document.getElementById('raidCountLbl').textContent = count + ' слов';
+      renderWordOfDay();
+      const dueWords = getDueWords(false);
+      const total = state.words.length;
+      const mastered = state.words.filter(w => w.level >= 4).length;
+
+      document.getElementById('statDueCount').textContent = dueWords.length;
+      document.getElementById('statTotalCount').textContent = total;
+      document.getElementById('statMasteredCount').textContent = mastered;
+
+      const reviewed = state.todayReviewed;
+      const goal = state.dailyGoal;
+      const pct = Math.min(100, Math.round((reviewed / goal) * 100));
+
+      document.getElementById('dailyGoalTitle').textContent = `${reviewed} из ${goal} слов пройдено`;
+      document.getElementById('dailyProgressBar').style.width = `${pct}%`;
+      document.getElementById('streakCount').textContent = `${state.streak} дн.`;
+
+      const queueSize = Math.min(10, Math.max(dueWords.length, Math.min(8, total)));
+      document.getElementById('raidQueuePill').textContent = `${queueSize} слов`;
+      document.getElementById('raidBadgeText').textContent = dueWords.length > 0
+        ? `Ждут повторения: ${dueWords.length}`
+        : 'Все слова повторены — свободная тренировка';
     }
 
-    // ---------- DICTIONARY CRUD ----------
-    document.getElementById('addWordBtn').addEventListener('click', () => {
-      const srRaw = document.getElementById('addSrInput').value.trim();
-      const ruRaw = document.getElementById('addRuInput').value.trim();
-      const tagRaw = document.getElementById('addTagInput').value.trim() || 'Мой словарь';
-      if (!srRaw || !ruRaw) {
-        showToast('Введи слово и перевод');
+    /**
+     * ============================================================================
+     * 5. ИГРОВОЙ ДВИЖОК (4 ПРЕЖНИХ РЕЖИМА + 4 НОВЫХ + РЕЙД)
+     * ============================================================================
+     */
+    let gameSession = {
+      queue: [],
+      currentIndex: 0,
+      mode: 'raid',
+      score: 0,
+      combo: 1,
+      correctCount: 0,
+      totalAttempts: 0,
+      answered: false,
+      currentWord: null,
+      currentDisplaySr: '',
+      timerInterval: null,
+      starsEarned: null
+    };
+
+    function clearGameTimer() {
+      if (gameSession.timerInterval) {
+        clearInterval(gameSession.timerInterval);
+        gameSession.timerInterval = null;
+      }
+      document.getElementById('timerWrapper').classList.add('hidden');
+      document.getElementById('timerBar').style.width = '100%';
+    }
+
+    function startRoundTimer(durationMs, onTimeout) {
+      clearGameTimer();
+      const wrapper = document.getElementById('timerWrapper');
+      const bar = document.getElementById('timerBar');
+      wrapper.classList.remove('hidden');
+      bar.style.width = '100%';
+
+      const start = Date.now();
+      gameSession.timerInterval = setInterval(() => {
+        if (gameSession.answered) {
+          clearGameTimer();
+          return;
+        }
+        const elapsed = Date.now() - start;
+        const leftPct = Math.max(0, 100 - (elapsed / durationMs) * 100);
+        bar.style.width = `${leftPct}%`;
+        if (elapsed >= durationMs) {
+          clearGameTimer();
+          onTimeout();
+        }
+      }, 50);
+    }
+
+    function startGame(mode) {
+      const hardOnly = document.getElementById('hardOnlyToggle').checked;
+      let pool = state.words.slice();
+      if (hardOnly) {
+        const hardFiltered = pool.filter(w => w.isHard);
+        if (hardFiltered.length > 0) {
+          pool = hardFiltered;
+        } else {
+          showToast('Нет слов с меткой 🔥 — запущен весь словарь', '💡');
+        }
+      }
+
+      if (pool.length < 2) {
+        showToast('Добавь хотя бы 2 слова в словарь для игры', '📖');
+        switchView('dict');
         return;
       }
-      const pair = normalizePair(srRaw);
-      state.words.unshift({
-        id: 'w_' + Date.now(),
-        lat: pair.lat,
-        cyr: pair.cyr,
-        ru: ruRaw,
-        tag: tagRaw,
-        lvl: 0,
-        nextDue: 0,
-        hard: false
-      });
-      saveState();
-      document.getElementById('addSrInput').value = '';
-      document.getElementById('addRuInput').value = '';
-      showToast('Слово добавлено!');
-      renderAll();
-    });
 
-    function renderDict() {
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const filter = document.getElementById('filterSelect').value;
-      const now = Date.now();
+      // Специальный режим «Собери пару»: собираем сеты по 3 слова (6 карточек)
+      if (mode === 'pairs') {
+        if (pool.length < 3) {
+          showToast('Для «Собери пару» нужно минимум 3 слова', '🃏');
+          return;
+        }
+        const due = getDueWords(hardOnly);
+        const ordered = [];
+        for (const w of due) {
+          if (pool.some(p => p.id === w.id)) ordered.push(w);
+        }
+        for (const w of shuffleArray(pool)) {
+          if (!ordered.some(o => o.id === w.id)) ordered.push(w);
+        }
+        const roundsCount = Math.min(4, Math.max(1, Math.floor(ordered.length / 3)));
+        const pairQueue = [];
+        for (let r = 0; r < roundsCount; r++) {
+          const chunk = ordered.slice(r * 3, r * 3 + 3);
+          if (chunk.length < 3) {
+            const extra = shuffleArray(pool).filter(p => !chunk.some(c => c.id === p.id));
+            while (chunk.length < 3 && extra.length) chunk.push(extra.pop());
+          }
+          pairQueue.push(chunk);
+        }
 
-      const list = state.words.filter(w => {
-        if (filter === 'due' && w.nextDue && w.nextDue > now) return false;
-        if (filter === 'hard' && !w.hard) return false;
-        if (filter === 'mastered' && w.lvl < 3) return false;
-        if (!q) return true;
-        return w.lat.toLowerCase().includes(q) || w.cyr.toLowerCase().includes(q) || w.ru.toLowerCase().includes(q) || (w.tag || '').toLowerCase().includes(q);
-      });
-
-      const container = document.getElementById('dictList');
-      if (!list.length) {
-        container.innerHTML = '<div class="card" style="text-align:center; color:var(--muted);">Ничего не найдено</div>';
+        gameSession = {
+          queue: pairQueue,
+          currentIndex: 0,
+          mode: 'pairs',
+          score: 0,
+          combo: 1,
+          correctCount: 0,
+          totalAttempts: 0,
+          answered: false,
+          currentWord: null,
+          currentDisplaySr: '',
+          timerInterval: null,
+          starsEarned: 0,
+          pairErrors: 0
+        };
+        playTone('click');
+        switchView('game');
+        renderNextQuestion();
         return;
       }
 
-      container.innerHTML = list.map(w => `
-        <div class="word-item" data-id="${w.id}">
-          <div class="word-main">
-            <div class="word-sr">${escapeHtml(formatSr(w))}</div>
-            <div class="word-ru">${escapeHtml(w.ru)}</div>
-            <div class="word-meta">
-              <span class="badge">${escapeHtml(w.tag || 'Словарь')}</span>
-              <span class="badge ${w.lvl >= 3 ? 'lvl-good' : ''}">Ур. ${w.lvl}/5</span>
-              ${w.hard ? '<span class="badge">🔥 Сложное</span>' : ''}
+      const due = getDueWords(hardOnly);
+      const queue = [];
+      for (const w of due) {
+        if (pool.some(p => p.id === w.id) && queue.length < 10) queue.push(w);
+      }
+      if (queue.length < 8) {
+        for (const w of shuffleArray(pool)) {
+          if (!queue.some(q => q.id === w.id)) {
+            queue.push(w);
+            if (queue.length >= Math.min(10, pool.length)) break;
+          }
+        }
+      }
+
+      gameSession = {
+        queue,
+        currentIndex: 0,
+        mode,
+        score: 0,
+        combo: 1,
+        correctCount: 0,
+        totalAttempts: 0,
+        answered: false,
+        currentWord: null,
+        currentDisplaySr: '',
+        timerInterval: null,
+        starsEarned: null
+      };
+
+      playTone('click');
+      switchView('game');
+      renderNextQuestion();
+    }
+
+    function renderNextQuestion() {
+      clearGameTimer();
+      gameSession.answered = false;
+      document.getElementById('feedbackBanner').classList.add('hidden');
+      document.getElementById('comboCounter').textContent = `x${gameSession.combo}`;
+
+      const totalSteps = gameSession.queue.length;
+      if (gameSession.currentIndex >= totalSteps) {
+        finishGameSession();
+        return;
+      }
+
+      const progressPct = Math.round(((gameSession.currentIndex + 1) / totalSteps) * 100);
+      document.getElementById('roundProgressBar').style.width = `${progressPct}%`;
+
+      if (gameSession.mode === 'pairs') {
+        renderPairsGame(gameSession.queue[gameSession.currentIndex]);
+        return;
+      }
+
+      const word = gameSession.queue[gameSession.currentIndex];
+      gameSession.currentWord = word;
+      gameSession.currentDisplaySr = formatSerbianWord(word);
+
+      let stepMode = gameSession.mode;
+      if (stepMode === 'raid') {
+        const raidModes = ['sniper', 'duelist', 'firstletter', 'lightning', 'builder', 'blitz', 'spelling'];
+        if (gameSession.currentDisplaySr.length > 16) {
+          stepMode = Math.random() < 0.5 ? 'sniper' : 'firstletter';
+        } else {
+          stepMode = raidModes[gameSession.currentIndex % raidModes.length];
+        }
+      }
+
+      if (stepMode === 'sniper') renderSniperGame(word);
+      else if (stepMode === 'duelist') renderDuelistGame(word);
+      else if (stepMode === 'firstletter') renderFirstLetterGame(word);
+      else if (stepMode === 'lightning') renderLightningGame(word);
+      else if (stepMode === 'builder') renderBuilderGame(word);
+      else if (stepMode === 'spelling') renderSpellingGame(word);
+      else renderBlitzGame(word);
+    }
+
+    function handleQuestionResult(isCorrect, customSubText = '', markHardOnFail = false) {
+      if (gameSession.answered) return;
+      gameSession.answered = true;
+      clearGameTimer();
+      gameSession.totalAttempts += 1;
+
+      const word = gameSession.currentWord;
+      updateWordSRS(word.id, isCorrect, markHardOnFail);
+
+      const banner = document.getElementById('feedbackBanner');
+      const titleEl = document.getElementById('feedbackTitle');
+      const subEl = document.getElementById('feedbackSub');
+      const speakBtn = document.getElementById('feedbackSpeakBtn');
+
+      banner.classList.remove('hidden', 'pop');
+      void banner.offsetWidth;
+      banner.classList.add('pop');
+
+      const srLabel = `${word.srCyr} / ${word.srLat}`;
+
+      if (isCorrect) {
+        gameSession.correctCount += 1;
+        const gained = 10 * gameSession.combo;
+        gameSession.score += gained;
+        gameSession.combo = Math.min(5, gameSession.combo + 1);
+        playTone('success');
+
+        banner.style.borderColor = 'var(--accent-success)';
+        titleEl.textContent = `Верно! +${gained} очков`;
+        titleEl.style.color = 'var(--accent-success)';
+        subEl.textContent = customSubText || `${srLabel} — «${word.ru}» (уровень: ${SRS_LEVELS[word.level].label})`;
+      } else {
+        gameSession.combo = 1;
+        playTone('error');
+
+        banner.style.borderColor = 'var(--accent-primary)';
+        titleEl.textContent = markHardOnFail ? 'Мимо! Помечено 🔥' : 'Не совсем так';
+        titleEl.style.color = 'var(--accent-primary)';
+        subEl.textContent = customSubText || `${srLabel} — это «${word.ru}». Повторим скоро.`;
+      }
+
+      document.getElementById('comboCounter').textContent = `x${gameSession.combo}`;
+      speakBtn.onclick = () => speakSerbian(word.srLat);
+    }
+
+    /**
+     * НОВАЯ ИГРА 1: «ЛОЖНЫЙ ДРУГ / СНАЙПЕР» (5 сек, ловушки, при ошибке hard=true)
+     */
+    function buildTrickyDistractors(targetWord, allWords) {
+      const distractors = [];
+      const others = allWords.filter(w => w.id !== targetWord.id);
+
+      // Подбираем похожие по звучанию / написанию или из той же категории
+      const scored = others.map(w => {
+        let score = 0;
+        if (w.category === targetWord.category) score += 2;
+        const a = toSerbianLatin(targetWord.srLat).toLowerCase();
+        const b = toSerbianLatin(w.srLat).toLowerCase();
+        if (a[0] === b[0]) score += 2;
+        if (Math.abs(a.length - b.length) <= 2) score += 1;
+        return { w, score };
+      }).sort((x, y) => y.score - x.score);
+
+      for (const item of scored) {
+        if (distractors.length >= 3) break;
+        if (!distractors.some(d => d.ru === item.w.ru)) {
+          distractors.push({ ru: item.w.ru, trapTag: item.score >= 3 ? 'похоже' : null });
+        }
+      }
+
+      // Если слов в словаре мало, добавляем коварные ложные переводы-ловушки
+      const fallbackTraps = [
+        { ru: targetWord.ru.split('/')[0].trim() + ' (но не то)', trapTag: 'ловушка' },
+        { ru: 'куча / гора дел', trapTag: 'ложный друг' },
+        { ru: 'завтрак / завтрак-обед', trapTag: 'подвох' },
+        { ru: 'встреча / ветер', trapTag: 'ловушка' }
+      ];
+      for (const ft of fallbackTraps) {
+        if (distractors.length >= 3) break;
+        if (ft.ru.toLowerCase() !== targetWord.ru.toLowerCase() && !distractors.some(d => d.ru === ft.ru)) {
+          distractors.push(ft);
+        }
+      }
+
+      return distractors.slice(0, 3);
+    }
+
+    function renderSniperGame(word) {
+      const stage = document.getElementById('gameStage');
+      const displaySr = gameSession.currentDisplaySr;
+      const traps = buildTrickyDistractors(word, state.words);
+      const options = shuffleArray([
+        { ru: word.ru, correct: true, trapTag: null },
+        ...traps.map(t => ({ ru: t.ru, correct: false, trapTag: t.trapTag }))
+      ]);
+
+      stage.innerHTML = `
+        <div class="flex flex-col gap-3">
+          <div class="themed-card rounded-3xl p-5 shadow-sm text-center">
+            <div class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider mb-2">
+              <span class="text-rose-600 dark:text-rose-400">🎯 Снайпер • 5 сек</span>
+              <button type="button" id="sniperSpeakBtn" class="btn-press themed-soft px-2.5 py-1 rounded-xl text-xs">🔊</button>
+            </div>
+            <div class="text-xs muted-text">Выбери точный перевод и не попадись на ловушку:</div>
+            <h2 class="text-3xl font-black mt-1.5 tracking-tight">${escapeHtml(displaySr)}</h2>
+            ${word.isHard ? '<span class="inline-block mt-2 text-[11px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 px-2.5 py-0.5 rounded-full">🔥 Уже сложное</span>' : ''}
+          </div>
+
+          <div id="sniperOptions" class="grid grid-cols-1 gap-2.5">
+            ${options.map((opt, idx) => `
+              <button type="button" data-idx="${idx}" class="sniper-opt btn-press themed-card rounded-2xl p-3.5 text-left font-bold text-sm flex items-center justify-between gap-2 shadow-2xs">
+                <span>${escapeHtml(opt.ru)}</span>
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-lg themed-soft muted-text">цель</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('sniperSpeakBtn').addEventListener('click', () => speakSerbian(word.srLat));
+
+      const btns = stage.querySelectorAll('.sniper-opt');
+      btns.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          if (gameSession.answered) return;
+          const chosen = options[idx];
+          btns.forEach((b, i) => {
+            b.disabled = true;
+            if (options[i].correct) {
+              b.style.borderColor = 'var(--accent-success)';
+              b.style.backgroundColor = 'rgba(43, 122, 91, 0.14)';
+            }
+          });
+
+          if (chosen.correct) {
+            handleQuestionResult(true, `${displaySr} — «${word.ru}»`);
+          } else {
+            btn.style.borderColor = 'var(--accent-primary)';
+            btn.style.backgroundColor = 'rgba(217, 78, 52, 0.14)';
+            btn.classList.add('shake');
+            handleQuestionResult(false, `Ловушка! «${displaySr}» — это «${word.ru}». Слово отмечено 🔥`, true);
+          }
+        });
+      });
+
+      startRoundTimer(5000, () => {
+        btns.forEach((b, i) => {
+          b.disabled = true;
+          if (options[i].correct) b.style.borderColor = 'var(--accent-success)';
+        });
+        handleQuestionResult(false, `5 сек вышло! «${displaySr}» — «${word.ru}». Слово отмечено 🔥`, true);
+      });
+    }
+
+    /**
+     * НОВАЯ ИГРА 2: «АЛФАВИТНЫЙ ДУЭЛЯНТ» (точный двойник в другом алфавите среди подмен)
+     */
+    function mutateSerbianScript(text, targetIsCyr) {
+      const chars = Array.from(text);
+      if (!chars.length) return text;
+      const idx = Math.floor(Math.random() * chars.length);
+      const ch = chars[idx];
+      const lower = ch.toLowerCase();
+
+      const cyrSubstitutions = {
+        'љ': 'л', 'њ': 'н', 'ћ': 'ч', 'ђ': 'д', 'џ': 'ж',
+        'ч': 'ц', 'ш': 'с', 'ж': 'з', 'ј': 'и', 'л': 'љ', 'н': 'њ'
+      };
+      const latSubstitutions = {
+        'lj': 'l', 'nj': 'n', 'ć': 'c', 'č': 'c', 'đ': 'd', 'dž': 'ž',
+        'š': 's', 'ž': 'z', 'c': 'č', 's': 'š', 'z': 'ž'
+      };
+
+      const map = targetIsCyr ? cyrSubstitutions : latSubstitutions;
+      if (map[lower]) {
+        const repl = map[lower];
+        chars[idx] = ch === ch.toUpperCase() && ch !== ch.toLowerCase() ? repl.toUpperCase() : repl;
+        return chars.join('');
+      }
+
+      // Запасной вариант — подмена гласной или соседней буквы
+      const fallback = targetIsCyr
+        ? (lower === 'а' ? 'о' : 'а')
+        : (lower === 'a' ? 'o' : 'a');
+      chars[idx] = ch === ch.toUpperCase() && ch !== ch.toLowerCase() ? fallback.toUpperCase() : fallback;
+      return chars.join('');
+    }
+
+    function renderDuelistGame(word) {
+      const stage = document.getElementById('gameStage');
+      const sourceIsCyr = Math.random() < 0.5;
+      const sourceText = sourceIsCyr
+        ? (word.srCyr || toSerbianCyrillic(word.srLat))
+        : (word.srLat || toSerbianLatin(word.srCyr));
+      const targetIsCyr = !sourceIsCyr;
+      const exactTwin = targetIsCyr
+        ? (word.srCyr || toSerbianCyrillic(word.srLat))
+        : (word.srLat || toSerbianLatin(word.srCyr));
+
+      const fakes = new Set();
+      let guard = 0;
+      while (fakes.size < 3 && guard < 25) {
+        guard++;
+        const cand = mutateSerbianScript(exactTwin, targetIsCyr);
+        if (cand && cand.toLowerCase() !== exactTwin.toLowerCase() && !fakes.has(cand)) {
+          fakes.add(cand);
+        }
+      }
+      // Если слово совсем короткое и без подмен, добираем из других слов словаря в нужном алфавите
+      for (const other of shuffleArray(state.words)) {
+        if (fakes.size >= 3) break;
+        const alt = targetIsCyr
+          ? (other.srCyr || toSerbianCyrillic(other.srLat))
+          : (other.srLat || toSerbianLatin(other.srCyr));
+        if (alt.toLowerCase() !== exactTwin.toLowerCase() && !fakes.has(alt)) {
+          fakes.add(alt);
+        }
+      }
+
+      const choices = shuffleArray([
+        { text: exactTwin, correct: true },
+        ...Array.from(fakes).slice(0, 3).map(t => ({ text: t, correct: false }))
+      ]);
+
+      stage.innerHTML = `
+        <div class="flex flex-col gap-3">
+          <div class="themed-card rounded-3xl p-5 shadow-sm text-center">
+            <div class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-violet-600 dark:text-violet-400 mb-2">
+              <span>⚔️</span>
+              <span>Алфавитный дуэлянт (${sourceIsCyr ? 'Ћир → Lat' : 'Lat → Ћир'})</span>
+            </div>
+            <div class="text-xs muted-text">Выбери точный двойник в алфавите ${targetIsCyr ? 'кириллицы' : 'латиницы'}:</div>
+            <h2 class="text-3xl font-black mt-1.5">${escapeHtml(sourceText)}</h2>
+            <div class="text-xs font-semibold muted-text mt-1">Перевод: ${escapeHtml(word.ru)}</div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            ${choices.map((c, idx) => `
+              <button type="button" data-idx="${idx}" class="duel-opt btn-press themed-card rounded-2xl py-4 px-3 text-center font-extrabold text-lg shadow-2xs">
+                ${escapeHtml(c.text)}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      const btns = stage.querySelectorAll('.duel-opt');
+      btns.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          if (gameSession.answered) return;
+          const chosen = choices[idx];
+          btns.forEach((b, i) => {
+            b.disabled = true;
+            if (choices[i].correct) {
+              b.style.borderColor = 'var(--accent-success)';
+              b.style.backgroundColor = 'rgba(43, 122, 91, 0.14)';
+            }
+          });
+          if (chosen.correct) {
+            handleQuestionResult(true, `${sourceText} ↔ ${exactTwin}`);
+          } else {
+            btn.style.borderColor = 'var(--accent-primary)';
+            btn.style.backgroundColor = 'rgba(217, 78, 52, 0.14)';
+            btn.classList.add('shake');
+            handleQuestionResult(false, `Правильный двойник: ${exactTwin}`);
+          }
+        });
+      });
+    }
+
+    /**
+     * НОВАЯ ИГРА 3: «СОБЕРИ ПАРУ» (6 карточек = 3 пары, таймер, ошибки, звёзды 1–3 ★)
+     */
+    function renderPairsGame(threeWords) {
+      const stage = document.getElementById('gameStage');
+      gameSession.pairErrors = 0;
+      let matchedCount = 0;
+      let selectedCard = null;
+      let locked = false;
+
+      const cards = shuffleArray([
+        ...threeWords.map(w => ({ pairId: w.id, side: 'sr', label: formatSerbianWord(w), word: w })),
+        ...threeWords.map(w => ({ pairId: w.id, side: 'ru', label: w.ru, word: w }))
+      ]);
+
+      stage.innerHTML = `
+        <div class="flex flex-col gap-3">
+          <div class="themed-card rounded-2xl px-4 py-3 flex items-center justify-between shadow-2xs">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-700 dark:text-cyan-400">🃏 Собери пару</span>
+            <span id="pairsStatusText" class="text-xs font-bold muted-text">Найдено: 0 / 3 • Ошибок: 0</span>
+          </div>
+
+          <div id="pairsGrid" class="grid grid-cols-2 gap-2.5">
+            ${cards.map((c, i) => `
+              <button type="button" data-cidx="${i}" class="pair-card btn-press themed-card rounded-2xl p-3.5 min-h-[76px] flex flex-col items-center justify-center text-center shadow-2xs">
+                <span class="text-[10px] font-bold uppercase muted-text mb-0.5">${c.side === 'sr' ? 'Српски' : 'Русский'}</span>
+                <span class="font-extrabold text-sm leading-snug">${escapeHtml(c.label)}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      const statusEl = document.getElementById('pairsStatusText');
+      const cardEls = stage.querySelectorAll('.pair-card');
+
+      function updatePairsStatus() {
+        statusEl.textContent = `Найдено: ${matchedCount} / 3 • Ошибок: ${gameSession.pairErrors}`;
+      }
+
+      function completePairsRound(timedOut = false) {
+        if (gameSession.answered) return;
+        gameSession.answered = true;
+        clearGameTimer();
+
+        const stars = gameSession.pairErrors === 0 && !timedOut
+          ? 3
+          : (gameSession.pairErrors <= 2 && !timedOut ? 2 : 1);
+        gameSession.starsEarned = Math.max(gameSession.starsEarned || 0, stars);
+
+        for (const w of threeWords) {
+          gameSession.totalAttempts += 1;
+          const ok = matchedCount === 3 && !timedOut;
+          if (ok) gameSession.correctCount += 1;
+          updateWordSRS(w.id, ok, false);
+        }
+
+        const gained = matchedCount * 12 + stars * 10;
+        gameSession.score += gained;
+        if (matchedCount === 3 && !timedOut) {
+          gameSession.combo = Math.min(5, gameSession.combo + 1);
+          playTone('success');
+        } else {
+          gameSession.combo = 1;
+          playTone('error');
+        }
+        document.getElementById('comboCounter').textContent = `x${gameSession.combo}`;
+
+        const banner = document.getElementById('feedbackBanner');
+        const titleEl = document.getElementById('feedbackTitle');
+        const subEl = document.getElementById('feedbackSub');
+        const speakBtn = document.getElementById('feedbackSpeakBtn');
+
+        banner.classList.remove('hidden');
+        banner.style.borderColor = matchedCount === 3 ? 'var(--accent-success)' : 'var(--accent-warning)';
+        titleEl.textContent = `${'★'.repeat(stars)}${'☆'.repeat(3 - stars)} +${gained} очков`;
+        titleEl.style.color = matchedCount === 3 ? 'var(--accent-success)' : 'var(--accent-warning)';
+        subEl.textContent = timedOut
+          ? `Время вышло. Собрано пар: ${matchedCount} из 3, ошибок: ${gameSession.pairErrors}.`
+          : `Все пары собраны! Ошибок: ${gameSession.pairErrors}.`;
+        speakBtn.onclick = () => speakSerbian(threeWords[0].srLat);
+      }
+
+      cardEls.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          if (locked || gameSession.answered || btn.dataset.matched === '1') return;
+          const cardObj = cards[idx];
+
+          if (selectedCard && selectedCard.idx === idx) {
+            btn.style.outline = 'none';
+            selectedCard = null;
+            playTone('click');
+            return;
+          }
+
+          playTone('click');
+          if (cardObj.side === 'sr') speakSerbian(cardObj.word.srLat);
+
+          if (!selectedCard) {
+            selectedCard = { idx, cardObj, btn };
+            btn.style.outline = '2px solid var(--accent-secondary)';
+            return;
+          }
+
+          const first = selectedCard;
+          selectedCard = null;
+          first.btn.style.outline = 'none';
+
+          if (first.cardObj.pairId === cardObj.pairId && first.cardObj.side !== cardObj.side) {
+            first.btn.dataset.matched = '1';
+            btn.dataset.matched = '1';
+            first.btn.disabled = true;
+            btn.disabled = true;
+            first.btn.style.opacity = '0.45';
+            btn.style.opacity = '0.45';
+            first.btn.style.borderColor = 'var(--accent-success)';
+            btn.style.borderColor = 'var(--accent-success)';
+            matchedCount += 1;
+            updatePairsStatus();
+            playTone('success');
+
+            if (matchedCount === 3) {
+              completePairsRound(false);
+            }
+          } else {
+            gameSession.pairErrors += 1;
+            gameSession.totalAttempts += 1;
+            updatePairsStatus();
+            playTone('error');
+            locked = true;
+            first.btn.classList.add('shake');
+            btn.classList.add('shake');
+            first.btn.style.borderColor = 'var(--accent-primary)';
+            btn.style.borderColor = 'var(--accent-primary)';
+
+            setTimeout(() => {
+              first.btn.classList.remove('shake');
+              btn.classList.remove('shake');
+              first.btn.style.borderColor = 'var(--border-soft)';
+              btn.style.borderColor = 'var(--border-soft)';
+              locked = false;
+            }, 380);
+          }
+        });
+      });
+
+      startRoundTimer(18000, () => completePairsRound(true));
+    }
+
+    /**
+     * НОВАЯ ИГРА 4: «УГАДАЙ ПО ПЕРВОЙ БУКВЕ» (перевод, первая буква, маска длины, «Вспомнил» / «Подсмотреть»)
+     */
+    function renderFirstLetterGame(word) {
+      const stage = document.getElementById('gameStage');
+      const displaySr = gameSession.currentDisplaySr.trim();
+      const chars = Array.from(displaySr);
+      const firstChar = chars[0] || '';
+      const mask = chars.map((ch, i) => {
+        if (ch === ' ') return '/';
+        if (i === 0) return ch;
+        return '_';
+      }).join(' ');
+
+      let peeked = false;
+
+      stage.innerHTML = `
+        <div class="flex flex-col gap-3">
+          <div class="themed-card rounded-3xl p-5 shadow-sm text-center">
+            <div class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-2">
+              <span>🔎</span>
+              <span>По первой букве</span>
+            </div>
+            <div class="text-xs muted-text">Вспомни сербское слово по переводу и подсказке:</div>
+            <h2 class="text-2xl font-black mt-1.5">${escapeHtml(word.ru)}</h2>
+
+            <div class="themed-soft rounded-2xl py-3 px-4 mt-4 inline-flex items-center gap-3">
+              <span class="text-xs font-bold muted-text">1-я буква: <strong class="text-base" style="color: var(--accent-primary);">${escapeHtml(firstChar)}</strong></span>
+              <span class="text-xs font-bold muted-text">•</span>
+              <span id="flMaskText" class="text-base font-black tracking-widest">${escapeHtml(mask)}</span>
+            </div>
+
+            <div id="flRevealBox" class="hidden mt-4 pt-3 border-t border-[var(--border-soft)] pop">
+              <div class="text-2xl font-black" style="color: var(--accent-secondary);">${escapeHtml(displaySr)}</div>
+              <div class="text-xs muted-text mt-0.5">${escapeHtml(word.srCyr)} / ${escapeHtml(word.srLat)}</div>
+              ${word.note ? `<div class="text-xs muted-text mt-1.5 italic">«${escapeHtml(word.note)}»</div>` : ''}
             </div>
           </div>
-          <div class="word-btns">
-            <button class="icon-btn" data-act="speak" title="Озвучить">🔊</button>
-            <button class="icon-btn" data-act="hard" title="Сложное">${w.hard ? '🔥' : '☆'}</button>
-            <button class="icon-btn" data-act="del" title="Удалить">🗑</button>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="flPeekBtn" class="btn-press themed-card py-3.5 px-4 rounded-2xl font-extrabold text-sm shadow-2xs">
+              👁 Подсмотреть
+            </button>
+            <button type="button" id="flRememberedBtn" class="btn-press py-3.5 px-4 rounded-2xl font-extrabold text-sm text-white shadow" style="background-color: var(--accent-success);">
+              ✓ Вспомнил
+            </button>
           </div>
         </div>
-      `).join('');
-    }
-
-    document.getElementById('searchInput').addEventListener('input', renderDict);
-    document.getElementById('filterSelect').addEventListener('change', renderDict);
-
-    document.getElementById('dictList').addEventListener('click', (e) => {
-      const btn = e.target.closest('button[data-act]');
-      if (!btn) return;
-      const item = btn.closest('.word-item');
-      const w = state.words.find(x => x.id === item.dataset.id);
-      if (!w) return;
-      const act = btn.dataset.act;
-      if (act === 'speak') speakSr(w.lat);
-      if (act === 'hard') {
-        w.hard = !w.hard;
-        saveState();
-        renderDict();
-      }
-      if (act === 'del') {
-        if (state.words.length <= 1) {
-          showToast('В словаре должно остаться хотя бы 1 слово');
-          return;
-        }
-        state.words = state.words.filter(x => x.id !== w.id);
-        saveState();
-        renderAll();
-      }
-    });
-
-    // ---------- EXPORT / IMPORT ----------
-    document.getElementById('exportBtn').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(state.words, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'recnik-slovar.json';
-      a.click();
-    });
-
-    document.getElementById('importInput').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const arr = JSON.parse(reader.result);
-          if (!Array.isArray(arr) || !arr.length) throw new Error();
-          state.words = arr.map((w, i) => {
-            const p = normalizePair(w.lat || w.cyr || '');
-            return {
-              id: w.id || ('imp_' + i + '_' + Date.now()),
-              lat: p.lat,
-              cyr: p.cyr,
-              ru: w.ru || '',
-              tag: w.tag || 'Импорт',
-              lvl: Number(w.lvl) || 0,
-              nextDue: Number(w.nextDue) || 0,
-              hard: Boolean(w.hard)
-            };
-          }).filter(w => w.lat && w.ru);
-          saveState();
-          renderAll();
-          showToast(`Загружено слов: ${state.words.length}`);
-        } catch {
-          showToast('Ошибка чтения JSON-файла');
-        }
-      };
-      reader.readAsText(file);
-    });
-
-    // ---------- GAME ENGINE ----------
-    let session = null;
-
-    document.getElementById('startRaidBtn').addEventListener('click', () => startSession('mixed'));
-    document.querySelector('.game-grid').addEventListener('click', (e) => {
-      const tile = e.target.closest('.game-tile');
-      if (tile) startSession(tile.dataset.mode);
-    });
-
-    document.getElementById('exitPlayBtn').addEventListener('click', () => {
-      session = null;
-      switchTab('home');
-    });
-
-    function startSession(mode) {
-      const due = getDueWords();
-      let pool = due.length >= 4 ? due : [...state.words];
-      pool = shuffle(pool).slice(0, 10);
-
-      const modes = ['flash', 'dictation', 'scramble', 'swipe'];
-      const queue = pool.map((word, idx) => ({
-        word,
-        mode: mode === 'mixed' ? modes[idx % modes.length] : mode
-      }));
-
-      session = {
-        queue,
-        index: 0,
-        correct: 0,
-        mode
-      };
-
-      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      document.getElementById('screen-play').classList.add('active');
-      renderStep();
-    }
-
-    function recordAnswer(word, isCorrect) {
-      if (isCorrect) {
-        session.correct++;
-        word.lvl = Math.min(5, (word.lvl || 0) + 1);
-        const days = SRS_INTERVALS_DAYS[word.lvl] || 1;
-        word.nextDue = Date.now() + days * 86400000;
-      } else {
-        word.lvl = Math.max(0, (word.lvl || 0) - 1);
-        word.nextDue = Date.now();
-      }
-      saveState();
-    }
-
-    function nextStep() {
-      session.index++;
-      if (session.index >= session.queue.length) {
-        finishSession();
-      } else {
-        renderStep();
-      }
-    }
-
-    function finishSession() {
-      const today = new Date().toISOString().slice(0, 10);
-      if (state.lastRaidDate !== today) {
-        const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-        state.streak = (state.lastRaidDate === yesterday) ? state.streak + 1 : 1;
-        state.lastRaidDate = today;
-        saveState();
-      }
-
-      document.getElementById('playProgress').style.width = '100%';
-      document.getElementById('playCounter').textContent = 'Готово';
-      document.getElementById('playContainer').innerHTML = `
-        <div class="prompt-card">
-          <div class="mode-pill">Рейд завершён</div>
-          <div class="prompt-word">${session.correct} из ${session.queue.length}</div>
-          <div class="prompt-sub" style="margin-bottom:16px;">Серия дней: ${state.streak} 🔥</div>
-          <button class="btn btn-primary" id="doneRaidBtn">На главную</button>
-        </div>
-      `;
-      document.getElementById('doneRaidBtn').addEventListener('click', () => switchTab('home'));
-    }
-
-    function renderStep() {
-      const item = session.queue[session.index];
-      const total = session.queue.length;
-      document.getElementById('playProgress').style.width = `${(session.index / total) * 100}%`;
-      document.getElementById('playCounter').textContent = `${session.index + 1}/${total}`;
-
-      if (item.mode === 'flash') renderFlash(item.word);
-      else if (item.mode === 'dictation') renderDictation(item.word);
-      else if (item.mode === 'scramble') renderScramble(item.word);
-      else renderSwipe(item.word);
-    }
-
-    // --- Mode 1: Flash Quiz ---
-    function renderFlash(word) {
-      const others = shuffle(state.words.filter(w => w.id !== word.id)).slice(0, 3);
-      const options = shuffle([word, ...others]);
-
-      document.getElementById('playContainer').innerHTML = `
-        <div class="prompt-card">
-          <div class="mode-pill">⚡ Молния перевода</div>
-          <div class="prompt-word">${escapeHtml(formatSr(word))}</div>
-          <button class="mini-pill" id="stepSpeakBtn">🔊 Озвучить</button>
-        </div>
-        <div class="options-list">
-          ${options.map(o => `<button class="opt-btn" data-id="${o.id}">${escapeHtml(o.ru)}</button>`).join('')}
-        </div>
       `;
 
-      document.getElementById('stepSpeakBtn').onclick = () => speakSr(word.lat);
-      let locked = false;
-      document.querySelector('.options-list').addEventListener('click', (e) => {
-        const btn = e.target.closest('.opt-btn');
-        if (!btn || locked) return;
-        locked = true;
-        const ok = btn.dataset.id === word.id;
-        btn.classList.add(ok ? 'correct' : 'wrong');
-        if (!ok) {
-          const rightBtn = document.querySelector(`.opt-btn[data-id="${word.id}"]`);
-          if (rightBtn) rightBtn.classList.add('correct');
-        }
-        recordAnswer(word, ok);
-        setTimeout(nextStep, ok ? 650 : 1250);
+      const peekBtn = document.getElementById('flPeekBtn');
+      const remBtn = document.getElementById('flRememberedBtn');
+      const revealBox = document.getElementById('flRevealBox');
+
+      function revealWord() {
+        revealBox.classList.remove('hidden');
+        document.getElementById('flMaskText').textContent = displaySr;
+        speakSerbian(word.srLat);
+      }
+
+      peekBtn.addEventListener('click', () => {
+        if (gameSession.answered) return;
+        peeked = true;
+        peekBtn.disabled = true;
+        remBtn.disabled = true;
+        revealWord();
+        handleQuestionResult(false, `Подсмотрено: ${displaySr} — «${word.ru}»`);
+      });
+
+      remBtn.addEventListener('click', () => {
+        if (gameSession.answered) return;
+        peekBtn.disabled = true;
+        remBtn.disabled = true;
+        revealWord();
+        handleQuestionResult(!peeked, `Отличная память! ${displaySr} — «${word.ru}»`);
       });
     }
 
-    // --- Mode 2: Dictation / Spelling Trainer ---
-    function renderDictation(word) {
-      const targetScript = activeTargetScript(word);
-      const expected = targetScript === 'cyr' ? word.cyr : word.lat;
-      const keys = targetScript === 'cyr'
-        ? ['ч', 'ћ', 'ђ', 'ш', 'ж', 'љ', 'њ', 'џ', 'ј']
-        : ['č', 'ć', 'đ', 'š', 'ž'];
+    /**
+     * ПРЕЖНЯЯ ИГРА: «МОЛНИЯ ПЕРЕВОДА»
+     */
+    function renderLightningGame(word) {
+      const stage = document.getElementById('gameStage');
+      const displaySr = gameSession.currentDisplaySr;
+      const others = shuffleArray(state.words.filter(w => w.id !== word.id));
+      const distractors = [];
+      for (const o of others) {
+        if (distractors.length >= 3) break;
+        if (!distractors.includes(o.ru) && o.ru !== word.ru) distractors.push(o.ru);
+      }
+      const fallback = ['дом', 'друг', 'завтра', 'вода', 'хлеб', 'добро'];
+      for (const f of fallback) {
+        if (distractors.length >= 3) break;
+        if (!distractors.includes(f) && f !== word.ru) distractors.push(f);
+      }
 
-      let hintCount = 0;
-      let hadError = false;
+      const options = shuffleArray([
+        { text: word.ru, correct: true },
+        ...distractors.slice(0, 3).map(t => ({ text: t, correct: false }))
+      ]);
 
-      document.getElementById('playContainer').innerHTML = `
-        <div class="prompt-card">
-          <div class="mode-pill">✍️ Письмо (${targetScript === 'cyr' ? 'Ћирилица' : 'Latinica'})</div>
-          <div class="prompt-word">${escapeHtml(word.ru)}</div>
-          <div style="display:flex; gap:8px; justify-content:center; margin-top:8px;">
-            <button class="mini-pill" id="dictSpeak">🔊 Прослушать</button>
-            <button class="mini-pill" id="dictHint">💡 Буква</button>
+      stage.innerHTML = `
+        <div class="flex flex-col gap-3">
+          <div class="themed-card rounded-3xl p-5 shadow-sm text-center">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">⚡ Молния перевода</span>
+              <button type="button" id="lightSpeakBtn" class="btn-press themed-soft px-2.5 py-1 rounded-xl text-xs">🔊</button>
+            </div>
+            <h2 class="text-3xl font-black mt-1">${escapeHtml(displaySr)}</h2>
+            <div class="text-xs muted-text mt-1">${escapeHtml(word.category || 'Общее')}</div>
           </div>
-          <div id="dictFeedback"></div>
+
+          <div class="grid grid-cols-1 gap-2.5">
+            ${options.map((o, idx) => `
+              <button type="button" data-idx="${idx}" class="light-opt btn-press themed-card rounded-2xl p-3.5 text-left font-bold text-sm shadow-2xs">
+                ${escapeHtml(o.text)}
+              </button>
+            `).join('')}
+          </div>
         </div>
-        <input class="input" id="dictInput" placeholder="Напиши по-сербски..." autocomplete="off" autocapitalize="off" spellcheck="false" style="font-size:18px; text-align:center; font-weight:700;" />
-        <div class="sr-keyboard">
-          ${keys.map(k => `<button type="button" class="key-btn" data-ch="${k}">${k}</button>`).join('')}
-        </div>
-        <button class="btn btn-primary" id="dictCheckBtn">Проверить</button>
       `;
 
-      const inp = document.getElementById('dictInput');
-      const fb = document.getElementById('dictFeedback');
-      inp.focus();
+      document.getElementById('lightSpeakBtn').addEventListener('click', () => speakSerbian(word.srLat));
 
-      document.getElementById('dictSpeak').onclick = () => speakSr(word.lat);
-      document.getElementById('dictHint').onclick = () => {
-        hintCount = Math.min(expected.length, hintCount + 1);
-        inp.value = expected.slice(0, hintCount);
-        inp.focus();
-      };
-
-      document.querySelector('.sr-keyboard').addEventListener('click', (e) => {
-        const b = e.target.closest('.key-btn');
-        if (!b) return;
-        const ch = b.dataset.ch;
-        const start = inp.selectionStart ?? inp.value.length;
-        const end = inp.selectionEnd ?? inp.value.length;
-        inp.value = inp.value.slice(0, start) + ch + inp.value.slice(end);
-        inp.focus();
-        inp.setSelectionRange(start + ch.length, start + ch.length);
-      });
-
-      function check() {
-        const val = inp.value.trim();
-        if (!val) return;
-        const cleanVal = val.toLowerCase();
-        const cleanExp = expected.toLowerCase();
-        const otherExp = (targetScript === 'cyr' ? word.lat : word.cyr).toLowerCase();
-
-        if (cleanVal === cleanExp) {
-          fb.innerHTML = `<div class="diff-box ch-ok">✓ Отлично: ${escapeHtml(expected)}</div>`;
-          speakSr(word.lat);
-          recordAnswer(word, !hadError);
-          setTimeout(nextStep, 800);
-          return;
-        }
-
-        if (cleanVal === otherExp) {
-          fb.innerHTML = `<div class="diff-box" style="color:var(--warn);">Верно, но нужен другой алфавит: <b>${escapeHtml(expected)}</b></div>`;
-          return;
-        }
-
-        hadError = true;
-        let diffHtml = '';
-        const maxLen = Math.max(expected.length, val.length);
-        for (let i = 0; i < maxLen; i++) {
-          const eCh = expected[i] || '';
-          const vCh = val[i] || '·';
-          if (eCh.toLowerCase() === vCh.toLowerCase()) {
-            diffHtml += `<span class="ch-ok">${escapeHtml(eCh)}</span>`;
+      const btns = stage.querySelectorAll('.light-opt');
+      btns.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          if (gameSession.answered) return;
+          const chosen = options[idx];
+          btns.forEach((b, i) => {
+            b.disabled = true;
+            if (options[i].correct) b.style.borderColor = 'var(--accent-success)';
+          });
+          if (chosen.correct) {
+            handleQuestionResult(true);
           } else {
-            diffHtml += `<span class="ch-bad">${escapeHtml(eCh || vCh)}</span>`;
+            btn.style.borderColor = 'var(--accent-primary)';
+            btn.classList.add('shake');
+            handleQuestionResult(false);
           }
-        }
-        fb.innerHTML = `
-          <div class="diff-box">${diffHtml}</div>
-          <div style="font-size:12px; color:var(--muted); margin-top:5px;">Перепиши слово правильно для закрепления</div>
-        `;
-        inp.value = '';
-        inp.focus();
-      }
+        });
+      });
 
-      document.getElementById('dictCheckBtn').onclick = check;
-      inp.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') check();
+      startRoundTimer(7500, () => {
+        btns.forEach((b, i) => {
+          b.disabled = true;
+          if (options[i].correct) b.style.borderColor = 'var(--accent-success)';
+        });
+        handleQuestionResult(false, `Время вышло! «${displaySr}» — «${word.ru}»`);
       });
     }
 
-    // --- Mode 3: Scramble ---
-    function renderScramble(word) {
-      const targetScript = activeTargetScript(word);
-      const expected = targetScript === 'cyr' ? word.cyr : word.lat;
-      const chars = expected.split('');
-      const shuffled = shuffle(chars.map((c, i) => ({ c, i })));
+    /**
+     * ПРЕЖНЯЯ ИГРА: «СБОРКА СЛОВА»
+     */
+    function renderBuilderGame(word) {
+      const stage = document.getElementById('gameStage');
+      const target = gameSession.currentDisplaySr.trim();
+      const letters = Array.from(target);
+      const tiles = shuffleArray(letters.map((ch, idx) => ({ id: idx, ch, used: false })));
       let picked = [];
 
-      document.getElementById('playContainer').innerHTML = `
-        <div class="prompt-card">
-          <div class="mode-pill">🧩 Сборка слова</div>
-          <div class="prompt-word">${escapeHtml(word.ru)}</div>
-        </div>
-        <div class="slots-box" id="slotsBox"></div>
-        <div class="letters-pool" id="poolBox"></div>
-        <div class="row-2">
-          <button class="btn btn-secondary" id="scrambleClear">Сброс</button>
-          <button class="btn btn-primary" id="scrambleHint">💡 Подсказка</button>
+      stage.innerHTML = `
+        <div class="flex flex-col gap-3">
+          <div class="themed-card rounded-3xl p-5 shadow-sm text-center">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">🧩 Сборка слова</span>
+            <h2 class="text-2xl font-black mt-1.5">${escapeHtml(word.ru)}</h2>
+            <div id="builderSlots" class="min-h-[48px] themed-soft rounded-2xl p-2.5 mt-4 flex flex-wrap justify-center gap-1.5 items-center"></div>
+          </div>
+
+          <div id="builderPool" class="flex flex-wrap justify-center gap-2"></div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="builderClearBtn" class="btn-press themed-card py-3 rounded-2xl font-bold text-xs">↺ Сбросить</button>
+            <button type="button" id="builderCheckBtn" class="btn-press py-3 rounded-2xl font-extrabold text-xs text-white shadow" style="background-color: var(--accent-secondary);">Проверить ✓</button>
+          </div>
         </div>
       `;
 
-      const slotsBox = document.getElementById('slotsBox');
-      const poolBox = document.getElementById('poolBox');
+      const slotsEl = document.getElementById('builderSlots');
+      const poolEl = document.getElementById('builderPool');
 
-      function draw() {
-        slotsBox.innerHTML = picked.map((p, idx) =>
-          `<button class="tile" data-slot="${idx}">${escapeHtml(p.c === ' ' ? '␣' : p.c)}</button>`
-        ).join('');
+      function drawBuilder() {
+        slotsEl.innerHTML = picked.length
+          ? picked.map(p => `<button type="button" data-pid="${p.id}" class="picked-tile btn-press px-3 py-1.5 rounded-xl text-white font-extrabold text-base shadow-2xs" style="background-color: var(--accent-secondary);">${escapeHtml(p.ch)}</button>`).join('')
+          : `<span class="text-xs muted-text">Нажимай на буквы ниже</span>`;
 
-        poolBox.innerHTML = shuffled.map(item => {
-          const used = picked.some(p => p.i === item.i);
-          return `<button class="tile ${used ? 'used' : ''}" data-pool="${item.i}">${escapeHtml(item.c === ' ' ? '␣' : item.c)}</button>`;
-        }).join('');
+        slotsEl.querySelectorAll('.picked-tile').forEach(el => {
+          el.addEventListener('click', () => {
+            if (gameSession.answered) return;
+            const pid = Number(el.dataset.pid);
+            picked = picked.filter(x => x.id !== pid);
+            const t = tiles.find(x => x.id === pid);
+            if (t) t.used = false;
+            playTone('click');
+            drawBuilder();
+          });
+        });
 
-        const current = picked.map(p => p.c).join('');
-        if (current.length === expected.length) {
-          const ok = current.toLowerCase() === expected.toLowerCase();
-          if (ok) {
-            speakSr(word.lat);
-            recordAnswer(word, true);
-            setTimeout(nextStep, 650);
-          } else {
-            showToast('Неверный порядок букв');
-            picked = [];
-            setTimeout(draw, 350);
-          }
-        }
+        poolEl.innerHTML = tiles.map(t => `
+          <button type="button" data-tid="${t.id}" ${t.used ? 'disabled' : ''} class="pool-tile btn-press themed-card w-11 h-11 rounded-2xl font-extrabold text-lg flex items-center justify-center shadow-2xs ${t.used ? 'opacity-25' : ''}">
+            ${escapeHtml(t.ch)}
+          </button>
+        `).join('');
+
+        poolEl.querySelectorAll('.pool-tile').forEach(el => {
+          el.addEventListener('click', () => {
+            if (gameSession.answered) return;
+            const tid = Number(el.dataset.tid);
+            const t = tiles.find(x => x.id === tid);
+            if (!t || t.used) return;
+            t.used = true;
+            picked.push(t);
+            playTone('click');
+            drawBuilder();
+          });
+        });
       }
 
-      poolBox.addEventListener('click', (e) => {
-        const b = e.target.closest('button[data-pool]');
-        if (!b) return;
-        const idx = Number(b.dataset.pool);
-        const item = shuffled.find(x => x.i === idx);
-        if (item) {
-          picked.push(item);
-          draw();
-        }
-      });
-
-      slotsBox.addEventListener('click', (e) => {
-        const b = e.target.closest('button[data-slot]');
-        if (!b) return;
-        picked.splice(Number(b.dataset.slot), 1);
-        draw();
-      });
-
-      document.getElementById('scrambleClear').onclick = () => {
+      document.getElementById('builderClearBtn').addEventListener('click', () => {
+        if (gameSession.answered) return;
         picked = [];
-        draw();
-      };
+        tiles.forEach(t => { t.used = false; });
+        playTone('click');
+        drawBuilder();
+      });
 
-      document.getElementById('scrambleHint').onclick = () => {
-        const nextIdx = picked.length;
-        if (nextIdx >= expected.length) return;
-        const neededChar = expected[nextIdx];
-        const candidate = shuffled.find(item => item.c === neededChar && !picked.some(p => p.i === item.i));
-        if (candidate) {
-          picked.push(candidate);
-          draw();
-        }
-      };
+      document.getElementById('builderCheckBtn').addEventListener('click', () => {
+        if (gameSession.answered) return;
+        const attempt = picked.map(p => p.ch).join('');
+        if (!attempt) return;
+        const ok = attempt.toLowerCase() === target.toLowerCase();
+        if (!ok) slotsEl.classList.add('shake');
+        setTimeout(() => slotsEl.classList.remove('shake'), 350);
+        handleQuestionResult(ok, ok ? `${target} — «${word.ru}»` : `Набрано: «${attempt}». Правильно: «${target}»`);
+      });
 
-      draw();
+      drawBuilder();
     }
 
-    // --- Mode 4: Blitz Swipe Card ---
-    function renderSwipe(word) {
-      let revealed = false;
+    /**
+     * ПРЕЖНЯЯ ИГРА: «БЛИЦ-КАРТОЧКИ: ВЕРНО / НЕВЕРНО» (свайп + кнопки)
+     */
+    function renderBlitzGame(word) {
+      const stage = document.getElementById('gameStage');
+      const displaySr = gameSession.currentDisplaySr;
+      const isTruePair = Math.random() < 0.5;
+      let shownRu = word.ru;
 
-      document.getElementById('playContainer').innerHTML = `
-        <div class="prompt-card" id="swipeCard" style="min-height:210px; display:flex; flex-direction:column; justify-content:center; align-items:center;">
-          <div class="mode-pill">🃏 Блиц-карточка</div>
-          <div class="prompt-word">${escapeHtml(formatSr(word))}</div>
-          <div class="prompt-sub" id="swipeTranslation">Нажми на карточку, чтобы увидеть перевод</div>
-          <button class="mini-pill" id="swipeSpeak" style="margin-top:12px;">🔊 Озвучить</button>
-        </div>
-        <div class="row-2">
-          <button class="btn btn-bad" id="swipeNo">← Повторить</button>
-          <button class="btn btn-good" id="swipeYes">Знаю →</button>
+      if (!isTruePair) {
+        const others = state.words.filter(w => w.id !== word.id && w.ru !== word.ru);
+        shownRu = others.length ? others[Math.floor(Math.random() * others.length)].ru : 'другой перевод';
+      }
+
+      stage.innerHTML = `
+        <div class="flex flex-col gap-3">
+          <div id="blitzCard" class="swipe-card themed-card rounded-3xl p-6 shadow-md text-center cursor-grab select-none">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">↔️ Блиц • Верно или нет?</span>
+            <h2 class="text-3xl font-black mt-3">${escapeHtml(displaySr)}</h2>
+            <div class="text-xs muted-text my-2">означает</div>
+            <div class="text-xl font-extrabold" style="color: var(--accent-secondary);">«${escapeHtml(shownRu)}»</div>
+            <div class="text-[11px] muted-text mt-4">Свайп: ← Нет • Да →</div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" id="blitzNoBtn" class="btn-press themed-card py-3.5 rounded-2xl font-extrabold text-sm">✕ Неверно</button>
+            <button type="button" id="blitzYesBtn" class="btn-press py-3.5 rounded-2xl font-extrabold text-sm text-white shadow" style="background-color: var(--accent-success);">✓ Верно</button>
+          </div>
         </div>
       `;
 
-      const card = document.getElementById('swipeCard');
-      const tr = document.getElementById('swipeTranslation');
-
-      card.addEventListener('click', (e) => {
-        if (e.target.id === 'swipeSpeak') return;
-        revealed = !revealed;
-        tr.textContent = revealed ? word.ru : 'Нажми на карточку, чтобы увидеть перевод';
-        tr.style.fontWeight = revealed ? '800' : '400';
-        tr.style.color = revealed ? 'var(--text)' : 'var(--muted)';
-      });
-
-      document.getElementById('swipeSpeak').onclick = () => speakSr(word.lat);
-
-      function answer(ok) {
-        card.style.transform = `translateX(${ok ? '110%' : '-110%'}) rotate(${ok ? '8deg' : '-8deg'})`;
-        recordAnswer(word, ok);
-        setTimeout(nextStep, 220);
+      function submitBlitz(playerSaysYes) {
+        if (gameSession.answered) return;
+        const ok = playerSaysYes === isTruePair;
+        handleQuestionResult(ok, `${displaySr} — это «${word.ru}»`);
       }
 
-      document.getElementById('swipeNo').onclick = () => answer(false);
-      document.getElementById('swipeYes').onclick = () => answer(true);
+      document.getElementById('blitzNoBtn').addEventListener('click', () => submitBlitz(false));
+      document.getElementById('blitzYesBtn').addEventListener('click', () => submitBlitz(true));
 
+      const card = document.getElementById('blitzCard');
       let startX = 0;
-      card.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
-      card.addEventListener('touchmove', (e) => {
-        const dx = e.touches[0].clientX - startX;
-        card.style.transform = `translateX(${dx * 0.6}px) rotate(${dx * 0.03}deg)`;
-      }, { passive: true });
-      card.addEventListener('touchend', (e) => {
-        const dx = e.changedTouches[0].clientX - startX;
-        if (dx > 75) answer(true);
-        else if (dx < -75) answer(false);
-        else card.style.transform = '';
+      let dx = 0;
+      let dragging = false;
+
+      card.addEventListener('pointerdown', (e) => {
+        if (gameSession.answered) return;
+        dragging = true;
+        startX = e.clientX;
+        card.classList.add('dragging');
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        dx = e.clientX - startX;
+        card.style.transform = `translateX(${dx}px) rotate(${dx * 0.04}deg)`;
+      });
+
+      window.addEventListener('pointerup', () => {
+        if (!dragging) return;
+        dragging = false;
+        card.classList.remove('dragging');
+        if (Math.abs(dx) > 75) {
+          const sayYes = dx > 0;
+          card.style.transform = `translateX(${sayYes ? 260 : -260}px)`;
+          setTimeout(() => submitBlitz(sayYes), 120);
+        } else {
+          card.style.transform = '';
+        }
+        dx = 0;
+      });
+
+      startRoundTimer(6000, () => handleQuestionResult(false, `Время вышло! ${displaySr} — «${word.ru}»`));
+    }
+
+    /**
+     * ПРЕЖНЯЯ ИГРА: «ПИСЬМО / ДИКТАНТ» (ручной ввод + панель сербских букв + разбор)
+     */
+    function buildSpellingDiffHtml(userText, targetText) {
+      const uChars = Array.from(userText);
+      const tChars = Array.from(targetText);
+      const maxLen = Math.max(uChars.length, tChars.length);
+      let html = '';
+
+      for (let i = 0; i < maxLen; i++) {
+        const u = uChars[i];
+        const t = tChars[i];
+        if (u !== undefined && t !== undefined) {
+          if (u.toLowerCase() === t.toLowerCase()) {
+            html += `<span class="inline-block px-1.5 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-extrabold">${escapeHtml(u)}</span>`;
+          } else {
+            html += `<span class="inline-block px-1.5 py-0.5 rounded-lg bg-rose-500/20 text-rose-700 dark:text-rose-300 font-extrabold line-through">${escapeHtml(u)}</span>`;
+          }
+        } else if (u !== undefined) {
+          html += `<span class="inline-block px-1.5 py-0.5 rounded-lg bg-rose-500/20 text-rose-700 dark:text-rose-300 font-extrabold line-through">${escapeHtml(u)}</span>`;
+        } else {
+          html += `<span class="inline-block px-1.5 py-0.5 rounded-lg bg-amber-500/20 text-amber-700 dark:text-amber-300 font-extrabold border border-dashed border-amber-500">${escapeHtml(t)}</span>`;
+        }
+      }
+      return html;
+    }
+
+    function renderSpellingGame(word) {
+      const stage = document.getElementById('gameStage');
+      let activeScript = isCyrillic(gameSession.currentDisplaySr) ? 'cyr' : 'lat';
+      let dictationOnly = false;
+      let hintsUsed = 0;
+      let mistakeMade = false;
+
+      const LATIN_KEYS = ['č', 'ć', 'đ', 'š', 'ž', 'dž', 'lj', 'nj'];
+      const CYRILLIC_KEYS = ['љ', 'њ', 'ћ', 'ђ', 'џ', 'ј'];
+
+      function getTargetString() {
+        return activeScript === 'cyr'
+          ? (word.srCyr || toSerbianCyrillic(word.srLat))
+          : (word.srLat || toSerbianLatin(word.srCyr));
+      }
+
+      stage.innerHTML = `
+        <div class="flex flex-col gap-3">
+          <div class="themed-card rounded-3xl p-5 shadow-sm text-center">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-teal-700 dark:text-teal-400">✍️ Письмо</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="spellDictationToggle" class="btn-press themed-soft text-[11px] font-bold px-2.5 py-1 rounded-xl">🎧 Диктант</button>
+                <button type="button" id="spellScriptToggle" class="btn-press text-[11px] font-extrabold px-2.5 py-1 rounded-xl text-white" style="background-color: var(--accent-secondary);">${activeScript === 'cyr' ? 'Ћир' : 'Lat'}</button>
+              </div>
+            </div>
+            <div id="spellPromptArea"></div>
+          </div>
+
+          <div id="spellDiffBox" class="hidden themed-card rounded-2xl p-3.5 border-rose-500/50 text-center">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 mb-1.5">Разбор написания</div>
+            <div id="spellDiffContent" class="flex flex-wrap justify-center gap-1 text-lg mb-2"></div>
+            <div class="text-xs muted-text">Образец: <strong id="spellCorrectSample" class="font-extrabold" style="color: var(--accent-success);"></strong></div>
+            <div class="text-[11px] font-bold mt-2">Напиши слово правильно ниже для закрепления</div>
+          </div>
+
+          <form id="spellForm" class="flex flex-col gap-2.5" autocomplete="off">
+            <input type="text" id="spellInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Введи слово..." class="w-full themed-card rounded-2xl px-4 py-3.5 text-center text-xl font-extrabold focus:outline-none" />
+            <div id="serbianVirtualKeys" class="flex flex-wrap justify-center gap-1.5"></div>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" id="spellHintBtn" class="btn-press bg-amber-500/20 text-amber-700 dark:text-amber-300 py-3 rounded-2xl font-extrabold text-xs">💡 Буква</button>
+              <button type="submit" class="btn-press col-span-2 py-3 rounded-2xl text-white font-extrabold text-sm shadow-2xs" style="background-color: var(--accent-secondary);">Проверить ✓</button>
+            </div>
+          </form>
+        </div>
+      `;
+
+      const spellInput = document.getElementById('spellInput');
+      const virtualKeysEl = document.getElementById('serbianVirtualKeys');
+      const diffBox = document.getElementById('spellDiffBox');
+      const promptArea = document.getElementById('spellPromptArea');
+      const scriptToggleBtn = document.getElementById('spellScriptToggle');
+      const dictationToggleBtn = document.getElementById('spellDictationToggle');
+
+      function renderVirtualKeys() {
+        const keys = activeScript === 'cyr' ? CYRILLIC_KEYS : LATIN_KEYS;
+        virtualKeysEl.innerHTML = keys.map(k => `
+          <button type="button" data-char="${k}" class="sr-vkey btn-press themed-card min-w-[40px] h-10 px-2.5 rounded-xl font-extrabold text-base shadow-2xs">${k}</button>
+        `).join('');
+        virtualKeysEl.querySelectorAll('.sr-vkey').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (gameSession.answered) return;
+            playTone('click');
+            const ch = btn.dataset.char;
+            const start = spellInput.selectionStart ?? spellInput.value.length;
+            const end = spellInput.selectionEnd ?? spellInput.value.length;
+            spellInput.value = spellInput.value.slice(0, start) + ch + spellInput.value.slice(end);
+            spellInput.focus();
+            spellInput.setSelectionRange(start + ch.length, start + ch.length);
+          });
+        });
+      }
+
+      function renderPromptHeader() {
+        scriptToggleBtn.textContent = activeScript === 'cyr' ? 'Ћир' : 'Lat';
+        if (dictationOnly) {
+          promptArea.innerHTML = `
+            <div class="text-xs font-semibold muted-text">Диктант (${activeScript === 'cyr' ? 'кириллица' : 'латиница'}):</div>
+            <button type="button" id="spellSpeakBtn" class="btn-press mt-2.5 mx-auto w-20 h-14 rounded-2xl text-white flex items-center justify-center text-2xl shadow-md" style="background-color: var(--accent-secondary);">🔊</button>
+          `;
+        } else {
+          promptArea.innerHTML = `
+            <div class="text-xs font-semibold muted-text">Напиши по-сербски (${activeScript === 'cyr' ? 'кириллицей' : 'латиницей'}):</div>
+            <h2 class="text-2xl font-black mt-1">${escapeHtml(word.ru)}</h2>
+            <button type="button" id="spellSpeakBtn" class="btn-press themed-soft mt-2 inline-flex items-center gap-1 text-xs font-bold px-3 py-1 rounded-xl">🔊 Озвучить</button>
+          `;
+        }
+        document.getElementById('spellSpeakBtn').addEventListener('click', () => speakSerbian(word.srLat));
+      }
+
+      scriptToggleBtn.addEventListener('click', () => {
+        if (gameSession.answered) return;
+        activeScript = activeScript === 'cyr' ? 'lat' : 'cyr';
+        renderPromptHeader();
+        renderVirtualKeys();
+      });
+
+      dictationToggleBtn.addEventListener('click', () => {
+        if (gameSession.answered) return;
+        dictationOnly = !dictationOnly;
+        renderPromptHeader();
+        if (dictationOnly) speakSerbian(word.srLat);
+      });
+
+      document.getElementById('spellHintBtn').addEventListener('click', () => {
+        if (gameSession.answered) return;
+        const target = getTargetString();
+        const current = spellInput.value;
+        let matchLen = 0;
+        while (matchLen < current.length && matchLen < target.length && current[matchLen].toLowerCase() === target[matchLen].toLowerCase()) {
+          matchLen++;
+        }
+        if (matchLen < target.length) {
+          hintsUsed += 1;
+          spellInput.value = target.slice(0, matchLen + 1);
+          spellInput.focus();
+        }
+      });
+
+      document.getElementById('spellForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (gameSession.answered) return;
+        const target = getTargetString().trim();
+        const userVal = spellInput.value.trim().replace(/\s+/g, ' ');
+        if (!userVal) return;
+
+        if (userVal.toLowerCase() === target.toLowerCase()) {
+          spellInput.disabled = true;
+          spellInput.style.borderColor = 'var(--accent-success)';
+          diffBox.classList.add('hidden');
+          handleQuestionResult(!mistakeMade, mistakeMade ? 'Закреплено! Повторим раньше.' : '');
+        } else {
+          mistakeMade = true;
+          playTone('error');
+          spellInput.style.borderColor = 'var(--accent-primary)';
+          spellInput.classList.add('shake');
+          setTimeout(() => spellInput.classList.remove('shake'), 350);
+          document.getElementById('spellDiffContent').innerHTML = buildSpellingDiffHtml(userVal, target);
+          document.getElementById('spellCorrectSample').textContent = target;
+          diffBox.classList.remove('hidden');
+          spellInput.value = '';
+          spellInput.placeholder = `Напиши: ${target}`;
+          spellInput.focus();
+        }
+      });
+
+      renderPromptHeader();
+      renderVirtualKeys();
+      setTimeout(() => spellInput.focus(), 120);
+    }
+
+    function finishGameSession() {
+      clearGameTimer();
+      playTone('finish');
+
+      const acc = gameSession.totalAttempts > 0
+        ? Math.round((gameSession.correctCount / gameSession.totalAttempts) * 100)
+        : 100;
+
+      document.getElementById('sumReviewed').textContent = String(gameSession.queue.length);
+      document.getElementById('sumAccuracy').textContent = `${acc}%`;
+      document.getElementById('sumScore').textContent = `+${gameSession.score}`;
+
+      const starsRow = document.getElementById('sumStarsRow');
+      if (gameSession.starsEarned !== null) {
+        const s = Math.max(1, Math.min(3, gameSession.starsEarned));
+        starsRow.textContent = '★'.repeat(s) + '☆'.repeat(3 - s);
+        starsRow.classList.remove('hidden');
+        starsRow.classList.add('flex');
+      } else {
+        starsRow.classList.add('hidden');
+        starsRow.classList.remove('flex');
+      }
+
+      switchView('summary');
+    }
+
+    /**
+     * ============================================================================
+     * 6. ЭКРАН СЛОВАРЯ, ПОИСК, ФИЛЬТРЫ, МОДАЛКА И ЭКСПОРТ/ИМПОРТ
+     * ============================================================================
+     */
+    let dictFilterCategory = 'Все';
+    let dictFilterHardOnly = false;
+
+    function renderDictionary() {
+      const search = (document.getElementById('dictSearchInput').value || '').trim().toLowerCase();
+      const categories = ['Все', ...Array.from(new Set(state.words.map(w => w.category || 'Общее')))];
+
+      const chipsEl = document.getElementById('categoryChips');
+      chipsEl.innerHTML = categories.map(cat => {
+        const active = dictFilterCategory === cat;
+        return `
+          <button type="button" data-cat="${escapeHtml(cat)}" class="cat-chip btn-press px-3 py-1.5 rounded-2xl text-xs font-bold shrink-0 ${active ? 'text-white' : 'themed-card muted-text'}" style="${active ? 'background-color: var(--accent-secondary);' : ''}">
+            ${escapeHtml(cat)}
+          </button>
+        `;
+      }).join('');
+
+      chipsEl.querySelectorAll('.cat-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          dictFilterCategory = btn.dataset.cat;
+          renderDictionary();
+        });
+      });
+
+      const hardBtn = document.getElementById('filterHardBtn');
+      hardBtn.style.borderColor = dictFilterHardOnly ? 'var(--accent-primary)' : 'var(--border-soft)';
+
+      const filtered = state.words.filter(w => {
+        if (dictFilterHardOnly && !w.isHard) return false;
+        if (dictFilterCategory !== 'Все' && (w.category || 'Общее') !== dictFilterCategory) return false;
+        if (search) {
+          const hay = `${w.srCyr} ${w.srLat} ${w.ru} ${w.note}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('dictSubtitle').textContent = `Показано ${filtered.length} из ${state.words.length} слов`;
+
+      const listEl = document.getElementById('dictList');
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="themed-card rounded-3xl p-6 text-center text-sm muted-text">Слов по фильтру не найдено</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(w => {
+        const srs = SRS_LEVELS[w.level] || SRS_LEVELS[0];
+        const primarySr = state.scriptMode === 'lat' ? w.srLat : w.srCyr;
+        const secondarySr = state.scriptMode === 'lat' ? w.srCyr : w.srLat;
+        return `
+          <div class="themed-card rounded-2xl p-3.5 shadow-2xs flex items-start justify-between gap-2.5">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-extrabold text-base">${escapeHtml(primarySr)}</span>
+                <span class="text-xs muted-text">(${escapeHtml(secondarySr)})</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-lg ${srs.badgeClass}">${srs.label}</span>
+              </div>
+              <div class="text-sm font-bold mt-0.5" style="color: var(--accent-secondary);">${escapeHtml(w.ru)}</div>
+              <div class="text-[11px] muted-text mt-0.5">${escapeHtml(w.category || 'Общее')}${w.note ? ` • ${escapeHtml(w.note)}` : ''}</div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-speak="${escapeHtml(w.srLat)}" class="w-8 h-8 rounded-xl themed-soft flex items-center justify-center text-sm" title="Озвучить">🔊</button>
+              <button type="button" data-hard="${w.id}" class="w-8 h-8 rounded-xl themed-soft flex items-center justify-center text-sm ${w.isHard ? 'opacity-100' : 'opacity-40'}" title="Сложное слово">🔥</button>
+              <button type="button" data-edit="${w.id}" class="w-8 h-8 rounded-xl themed-soft flex items-center justify-center text-xs font-bold" title="Изменить">✎</button>
+              <button type="button" data-del="${w.id}" class="w-8 h-8 rounded-xl themed-soft flex items-center justify-center text-xs font-bold text-rose-600" title="Удалить">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('[data-speak]').forEach(b => b.addEventListener('click', () => speakSerbian(b.dataset.speak)));
+      listEl.querySelectorAll('[data-hard]').forEach(b => b.addEventListener('click', () => {
+        const w = state.words.find(x => x.id === b.dataset.hard);
+        if (w) {
+          w.isHard = !w.isHard;
+          saveState();
+          renderDictionary();
+          renderHome();
+        }
+      }));
+      listEl.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => openWordModal(b.dataset.edit)));
+      listEl.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
+        state.words = state.words.filter(x => x.id !== b.dataset.del);
+        saveState();
+        renderDictionary();
+        renderHome();
+        showToast('Слово удалено', '🗑️');
+      }));
+    }
+
+    function openWordModal(editId = null) {
+      const modal = document.getElementById('wordModal');
+      const form = document.getElementById('wordForm');
+      form.reset();
+      document.getElementById('editWordId').value = '';
+      document.getElementById('modalTranslitPreview').textContent = '—';
+
+      if (editId) {
+        const w = state.words.find(x => x.id === editId);
+        if (!w) return;
+        document.getElementById('modalTitle').textContent = 'Редактировать слово';
+        document.getElementById('editWordId').value = w.id;
+        document.getElementById('formSrInput').value = state.scriptMode === 'lat' ? w.srLat : w.srCyr;
+        document.getElementById('formRuInput').value = w.ru;
+        document.getElementById('formCategoryInput').value = w.category || 'Общее';
+        document.getElementById('formHardInput').checked = Boolean(w.isHard);
+        document.getElementById('formNoteInput').value = w.note || '';
+        document.getElementById('modalTranslitPreview').textContent = state.scriptMode === 'lat' ? w.srCyr : w.srLat;
+      } else {
+        document.getElementById('modalTitle').textContent = 'Новое слово';
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('formSrInput').focus();
+    }
+
+    function closeWordModal() {
+      const modal = document.getElementById('wordModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /**
+     * ============================================================================
+     * 7. ИНИЦИАЛИЗАЦИЯ И СОБЫТИЯ
+     * ============================================================================
+     */
+    function bindEvents() {
+      if (isWidgetUrlParam) {
+        document.body.classList.add('widget-mode');
+      }
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.nav));
+      });
+
+      const themeOrder = ['light', 'dark', 'pink'];
+      document.getElementById('themeCycleBtn').addEventListener('click', () => {
+        const next = themeOrder[(themeOrder.indexOf(state.theme) + 1) % themeOrder.length];
+        applyTheme(next);
+        playTone('click');
+      });
+
+      document.querySelectorAll('.theme-choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyTheme(btn.dataset.setTheme);
+          playTone('click');
+        });
+      });
+
+      document.querySelectorAll('.script-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.scriptMode = btn.dataset.script;
+          saveState();
+          updateScriptButtonsUI();
+          renderWordOfDay();
+          if (document.getElementById('view-dict').classList.contains('active')) renderDictionary();
+        });
+      });
+
+      // Виджет слова дня
+      document.getElementById('wodSpeakBtn').addEventListener('click', () => {
+        const w = ensureWordOfDay(false);
+        if (w) speakSerbian(w.srLat);
+      });
+      document.getElementById('wodRefreshBtn').addEventListener('click', () => {
+        ensureWordOfDay(true);
+        renderWordOfDay();
+        playTone('click');
+      });
+
+      // Запуск рейда и мини-игр
+      document.getElementById('startRaidBtn').addEventListener('click', () => startGame('raid'));
+      document.querySelectorAll('.mode-start-btn').forEach(btn => {
+        btn.addEventListener('click', () => startGame(btn.dataset.mode));
+      });
+
+      document.getElementById('exitGameBtn').addEventListener('click', () => switchView('home'));
+      document.getElementById('nextQuestionBtn').addEventListener('click', () => {
+        gameSession.currentIndex += 1;
+        renderNextQuestion();
+      });
+
+      document.getElementById('summaryMoreBtn').addEventListener('click', () => startGame(gameSession.mode));
+      document.getElementById('summaryHomeBtn').addEventListener('click', () => switchView('home'));
+
+      // Быстрое добавление слова
+      document.getElementById('quickSrInput').addEventListener('input', (e) => {
+        const val = e.target.value.trim();
+        if (!val) {
+          document.getElementById('quickTranslitPreview').textContent = 'Второй алфавит появится сам';
+          return;
+        }
+        const pair = normalizeSerbianPair(val);
+        document.getElementById('quickTranslitPreview').textContent = isCyrillic(val) ? `Lat: ${pair.lat}` : `Ћир: ${pair.cyr}`;
+      });
+
+      document.getElementById('quickAddForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const srInput = document.getElementById('quickSrInput');
+        const ruInput = document.getElementById('quickRuInput');
+        if (!srInput.value.trim() || !ruInput.value.trim()) return;
+
+        const newWord = createWordObject({ sr: srInput.value, ru: ruInput.value });
+        state.words.unshift(newWord);
+        saveState();
+        srInput.value = '';
+        ruInput.value = '';
+        document.getElementById('quickTranslitPreview').textContent = 'Второй алфавит появится сам';
+        renderHome();
+        playTone('success');
+        showToast(`Добавлено: ${newWord.srCyr}`, '✅');
+      });
+
+      // Словарь и модалка
+      document.getElementById('openAddModalBtn').addEventListener('click', () => openWordModal(null));
+      document.getElementById('closeModalBtn').addEventListener('click', closeWordModal);
+      document.getElementById('dictSearchInput').addEventListener('input', renderDictionary);
+      document.getElementById('filterHardBtn').addEventListener('click', () => {
+        dictFilterHardOnly = !dictFilterHardOnly;
+        renderDictionary();
+      });
+
+      document.getElementById('formSrInput').addEventListener('input', (e) => {
+        const val = e.target.value.trim();
+        if (!val) {
+          document.getElementById('modalTranslitPreview').textContent = '—';
+          return;
+        }
+        const pair = normalizeSerbianPair(val);
+        document.getElementById('modalTranslitPreview').textContent = isCyrillic(val) ? pair.lat : pair.cyr;
+      });
+
+      document.getElementById('wordForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('editWordId').value;
+        const srRaw = document.getElementById('formSrInput').value.trim();
+        const ruRaw = document.getElementById('formRuInput').value.trim();
+        const category = document.getElementById('formCategoryInput').value;
+        const isHard = document.getElementById('formHardInput').checked;
+        const note = document.getElementById('formNoteInput').value.trim();
+        if (!srRaw || !ruRaw) return;
+
+        const pair = normalizeSerbianPair(srRaw);
+        if (editId) {
+          const existing = state.words.find(w => w.id === editId);
+          if (existing) {
+            existing.srCyr = pair.cyr;
+            existing.srLat = pair.lat;
+            existing.ru = ruRaw;
+            existing.category = category;
+            existing.isHard = isHard;
+            existing.note = note;
+          }
+          showToast('Слово обновлено', '✏️');
+        } else {
+          state.words.unshift(createWordObject({ sr: srRaw, ru: ruRaw, category, note, isHard }));
+          showToast('Слово добавлено', '✅');
+        }
+
+        saveState();
+        closeWordModal();
+        renderDictionary();
+        renderHome();
+      });
+
+      // Настройки цели, экспорт, импорт, сброс
+      const goalSel = document.getElementById('dailyGoalSelect');
+      goalSel.value = String(state.dailyGoal || 10);
+      goalSel.addEventListener('change', (e) => {
+        state.dailyGoal = Number(e.target.value) || 10;
+        saveState();
+        renderHome();
+        showToast(`Цель: ${state.dailyGoal} слов в день`, '🎯');
+      });
+
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify({ words: state.words, exportedAt: new Date().toISOString() }, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `recnik-sr-${getTodayStr()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Словарь экспортирован', '📤');
+      });
+
+      document.getElementById('importJsonInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const data = JSON.parse(ev.target.result);
+            const list = Array.isArray(data) ? data : (Array.isArray(data.words) ? data.words : null);
+            if (!list) throw new Error('bad format');
+            const imported = list
+              .filter(item => item && (item.srCyr || item.srLat || item.sr) && item.ru)
+              .map(item => createWordObject({
+                sr: item.srCyr || item.srLat || item.sr,
+                ru: item.ru,
+                category: item.category || 'Общее',
+                note: item.note || '',
+                isHard: Boolean(item.isHard),
+                level: Number(item.level) || 0,
+                nextReview: Number(item.nextReview) || Date.now()
+              }));
+            state.words = imported;
+            saveState();
+            renderDictionary();
+            renderHome();
+            showToast(`Импортировано слов: ${imported.length}`, '📥');
+          } catch (err) {
+            showToast('Некорректный JSON-файл', '⚠️');
+          }
+          e.target.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('resetDefaultBtn').addEventListener('click', () => {
+        state.words = DEFAULT_WORDS_RAW.map(item => createWordObject(item));
+        state.todayReviewed = 0;
+        state.streak = 1;
+        state.wodId = null;
+        ensureWordOfDay(false);
+        saveState();
+        renderDictionary();
+        renderHome();
+        showToast('Базовый словарь восстановлен', '↺');
       });
     }
 
-    // ---------- UTILS ----------
-    function shuffle(arr) {
-      const a = [...arr];
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
-      return a;
-    }
-
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, m => ({
-        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-      }[m]));
-    }
-
-    function renderAll() {
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      applyTheme(state.theme);
+      updateScriptButtonsUI();
+      bindEvents();
       renderHome();
-      renderDict();
-    }
-
-    // ---------- INIT ----------
-    applyTheme(state.theme);
-    updateScriptUI();
-    renderAll();
+    });
   </script>
 </body>
 </html>
